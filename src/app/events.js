@@ -55,7 +55,7 @@
   $('#eventDay').textContent=shortdate(instant)+', '+Number(key.slice(0,4));
   $('#backEvent').disabled=key===day.min;$('#nextEvent').disabled=key===day.max;
   if(eventKey!==key){
-   try{dayCrossings=scanDay(key)}catch(err){$('#moments').textContent='Unable to scan this date.';$('#eventRead').replaceChildren();$('#eventCompare').replaceChildren();return}
+   try{dayCrossings=scanDay(key)}catch(err){eventKey='';currentEvents=[];$('#moments').textContent='Unable to scan this date.';$('#eventRead').replaceChildren();$('#eventCompare').replaceChildren();return}
    eventKey=key;eventIndex=-1
   }
   currentEvents=dayCrossings.filter(e=>lunar.checked||e.i!==1&&e.j!==1);
@@ -66,6 +66,7 @@
  }
  function readEvent(a){
   const ev=currentEvents[eventIndex],{i,j,t,angle}=ev,ingress=j===null;
+  eventBrief(ev,a);
   const objects=ingress?[i]:[i,j];
   const ps=objects.map(u=>position(u,t));
   if(ingress)ps[0].s=ev.to;
@@ -85,8 +86,8 @@
   $('#eventJump').onclick=()=>{mode=2;body.value=i;live=false;eventName='';update(t);window.scrollTo(0,0)};
   $('#eventCompare').innerHTML='<h2>Which signs stand out?</h2><p><b>Focus</b> · '+(ingress?signs[y]:matching)+(ingress?' is the new sign.':'.')+' <b>Tension</b> · '+(ingress?signs.filter((_,z)=>activeTone(y,z)===1).join(', '):strong)+'.</p><p class="caption">Select a sign for its example above. Each column compares that Sun sign with the placement shown. These labels describe symbolic themes, not measurable effects.</p><div class="compareGrid"><div class="evRow"><b>Sun sign</b>'+names.map((n,l)=>'<b>'+n+'<small>'+signs[sectors[l]]+'</small></b>').join('')+'</div>'+signs.map((s,z)=>'<button class="evRow" data-z="'+z+'" aria-pressed="'+(z===a)+'"><span>'+glyph(z)+s+'</span>'+sectors.map(k=>pill(activeTone(k,z))).join('')+'</button>').join('')+'</div>';
  }
- $('#moments').onclick=e=>{const b=e.target.closest('[data-ev]');if(!b)return;eventIndex=+b.dataset.ev;all('[data-ev]').forEach(el=>el.setAttribute('aria-pressed',el===b));readEvent(+sign.value);if(innerWidth<820)$('#eventRead').scrollIntoView({block:'start'})};
- $('#eventCompare').onclick=e=>{const b=e.target.closest('[data-z]');if(b){sign.value=b.dataset.z;render();$('#eventRead').scrollIntoView({block:'start'})}};
+ $('#moments').onclick=e=>{const b=e.target.closest('[data-ev]');if(!b)return;eventIndex=+b.dataset.ev;all('[data-ev]').forEach(el=>el.setAttribute('aria-pressed',el===b));readEvent(+sign.value);$('#eventDetails').open=true;if(innerWidth<820)$('#eventDetails').scrollIntoView({block:'start'})};
+ $('#eventCompare').onclick=e=>{const b=e.target.closest('[data-z]');if(b){sign.value=b.dataset.z;render();$('#eventDetails').open=true;$('#eventRead').scrollIntoView({block:'start'})}};
  lunar.onchange=()=>{eventIndex=-1;showEvents(+sign.value)};
  $('#backEvent').onclick=()=>step(-1);$('#nextEvent').onclick=()=>step(1);
  $('#janDemo').onclick=()=>{

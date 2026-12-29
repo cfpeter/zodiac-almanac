@@ -59,17 +59,19 @@
   const b=birthResult,p=b.ps?.[i],h=birthHouse(i),name=bodies[i],choices=p?[p.s]:b.possible[i];
   let html=qaIntro(p?'Birth position · '+p.deg:'Time unknown · Possible signs',name+' in '+(p?signs[p.s]:birthSigns(i)));
   html+=qaMore('How do I read this placement?',qaWords+(p?qaDegrees(p):'<p>The recorded day allows several possible birth times. Only possible signs are shown. The birth time is needed for an exact angle, the rising sign and the houses.</p>'));
+  const reading=placementReading(i,p);
+  if(reading)html+=qaMore('What might '+name+' in '+signs[p.s]+' mean?', '<p>'+reading.strength+' '+reading.reflection+'</p><p>'+reading.tradition+'</p>');
   if(p?.station)html+=qaQ('What is a station?','The planet appears close to changing direction as seen from Earth. Its direction is uncertain here.');
   if(p?.rx&&!p.station)html+=qaQ('Why does '+name+' show ℞?','Retrograde means it appeared to move backward against the sky from Earth. The planet continued along its orbit.');
   html+=qaSymbol+qaQ('What does '+qaName(i)+' represent?',planetText[i]);
-  if(p?.rx&&!p.station)html+=qaMore('How might retrograde feel?','<p>One way to explore a natal retrograde is to consider how the theme might be expressed privately. It carries no automatic penalty.</p><p>'+rxNatal[i]+'</p>');
+  if(p?.rx&&!p.station)html+=qaMore('How might retrograde feel?',rxInfo(i,true));
   for(const s of choices){
    if(!p)html+='<div class="houseTag">If '+name+' was in '+signs[s]+'</div>';
    html+=qaHouseButtons(h,s)+qaSignMeaning(s);
    if(h!=null)html+=qaQ('What does House '+(h+1)+' add?','This house is about '+qaAreas[h]+'. '+areas[h][2]);
    html+=qaQ('How could these fit together?','How might you '+qaActions[i]+(h==null?'':' '+qaPlaces[h])+'? Start by '+qaHow[s]+'. '+qaExamples[i]);
    if(i===1)html+=moonDetail(s);
-   html+=learnedHouse(i,h)
+   html+=learnedHouse(i,h,true)
   }
   return html
  }
@@ -90,8 +92,9 @@
    qaQ('Why is '+signs[s]+' here?','The sign rising on the eastern horizon at birth was '+signs[b.houseBase]+'. We count that entire sign as House 1, then give each following sign one house. '+(h?'Counting forward '+h+' '+(h===1?'sign':'signs')+' takes us to '+signs[s]+'.':'The rising point itself is at '+b.rising.deg+' in this sign.'))+
    '<div class="qaLinks">'+qaGo('s'+s,signs[s]+' · '+els[s%4])+qaGo('rise','Rising sign')+'</div>'+qaSymbol+
    qaQ('What does House '+(h+1)+' mean?','This part of the chart represents '+qaAreas[h]+'. With '+signs[s]+' here, you might explore '+qaHow[s]+' '+qaPlaces[h]+'.');
-  if(ids.length)html+='<div class="qaItem"><strong>What might each planet add?</strong>'+ids.map(i=>'<p>'+qaGo(i,bodies[i]+' '+b.ps[i].deg)+' brings up '+qaWhat[i]+'. How might you '+qaActions[i]+' '+qaPlaces[h]+'?</p>'+learnedHouse(i,h)).join('')+'</div>';
+  if(ids.length)html+='<div class="qaItem"><strong>What might each planet add?</strong>'+ids.map(i=>'<p>'+qaGo(i,bodies[i]+' '+b.ps[i].deg)+' brings up '+qaWhat[i]+'. How might you '+qaActions[i]+' '+qaPlaces[h]+'?</p>'+learnedHouse(i,h,true)).join('')+'</div>';
   else html+=qaQ('Why is this house empty?','None of the ten objects falls in this part of the circle. That says nothing about how important this area is or what will happen here.');
+  if(h===11)html+=emptyTwelfth(b.houseBase,ids.length);
   return html+'<div class="readingNote"><b>Try it</b><p>'+areas[h][1]+'</p><em>'+areas[h][2]+'</em></div>'
  }
  function qaRising(){
@@ -171,7 +174,7 @@
    }
   }
   qaMark(code);
-  if(focus){panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
+  if(focus){$('#placements').open=true;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
  }
  function qaMark(code){
   const svg=$('#wheelArt svg');

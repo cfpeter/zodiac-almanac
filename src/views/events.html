@@ -1,8 +1,8 @@
 <section id="eventsView" hidden>
  <section class="card eventIntro">
  <div class="hrow"><h2>What happens on this date?</h2><button id="janDemo" class="openforecast">Try Venus &amp; Mars · Jan 7, 2026</button></div>
- <p class="caption">An aspect is an angle between two bodies, measured along the zodiac from Earth. Astrology reads it as a symbolic relationship between two themes. A conjunction means shared longitude, even millions of miles apart. A move into another sign is an ingress.</p>
- <div class="eventControls"><button id="backEvent" aria-label="Previous date">‹</button><strong id="eventDay"></strong><button id="nextEvent" aria-label="Next date">›</button><label><input type="checkbox" id="lunar" checked> Include Moon</label></div>
+ <details class="morePanel"><summary>What is an aspect?</summary><p class="caption">An aspect is an angle between two bodies, measured along the zodiac from Earth. Astrology reads it as a symbolic relationship between two themes. A conjunction means shared longitude, even millions of miles apart. A move into another sign is an ingress.</p>
+ </details><div class="eventControls"><button id="backEvent" aria-label="Previous date">‹</button><strong id="eventDay"></strong><button id="nextEvent" aria-label="Next date">›</button><label><input type="checkbox" id="lunar" checked> Include Moon</label></div>
  </section>
  <details id="pairExplorer" class="card">
  <summary>Compare two planets at the selected time</summary>
@@ -12,9 +12,9 @@
  </details>
  <div class="eventLayout">
  <section class="card"><h2>Day’s timeline</h2><p class="caption">Transits · Los Angeles time · Approximate to the minute</p><div id="moments"></div></section>
- <section class="card" id="eventRead" aria-live="polite"></section>
+ <details class="card morePanel" id="eventDetails"><summary>Why this event? · Positions &amp; interpretation</summary><section id="eventRead" aria-live="polite"></section></details>
  </div>
- <section class="card" id="eventCompare"></section>
+ <details class="card morePanel"><summary>Compare signs for this event</summary><section id="eventCompare"></section></details>
  <details class="shelf card"><summary>How we find events and compare signs</summary>
  <p>Astronomy Engine calculates apparent ecliptic longitude from Earth. The timeline checks hourly across the local date and refines crossings of 0°, 60°, 90°, 120° and 180° between pairs, plus crossings of sign boundaries. A very brief reversal between checks can be missed. If no crossings appear, we show the closest pair to a major angle at the selected time and its distance from that angle.</p>
  <p>The interpretation compares each object’s sign at the event with each Sun sign. Focus means the same sign. Tension means three or six signs apart. Ease means two or four apart. Neutral covers the rest. This uses the same rule as Forecast. A pair can give two different readings. The event angle describes the two objects, while the colors describe their relationship to your sign. These are symbolic prompts. They cannot establish who will experience an effect.</p>

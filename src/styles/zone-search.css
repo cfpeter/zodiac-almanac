@@ -1,0 +1,7 @@
+.zoneSearch{position:relative;min-width:0;font-size:15px;font-weight:400;letter-spacing:normal;text-transform:none}
+.zoneSearch:after{content:"";position:absolute;right:16px;top:42%;width:7px;height:7px;border:solid #566477;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.zoneSearch input,#zod-guide .zoneSearch input{padding-right:34px;cursor:text;width:100%;text-overflow:ellipsis}
+.zoneSearch [role=listbox]{position:absolute;top:calc(100% + 4px);left:0;width:100%;max-height:min(265px,38vh);overflow:auto;overscroll-behavior:contain;background:white;color:#182740;z-index:20;border-radius:10px;border:1px solid #d1d5dc;padding:6px;box-shadow:0 12px 28px #18274024;line-height:1.4}
+.zoneSearch [role=option]{padding:9px 10px;cursor:pointer;border-radius:6px;overflow-wrap:anywhere}
+.zoneSearch [role=option]:hover,.zoneSearch [aria-selected=true]{background:#f7efde}
+.zoneSearch [role=option] span{display:block;color:#5d6877;font-size:12px;margin-top:2px}

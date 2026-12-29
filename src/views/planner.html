@@ -10,7 +10,7 @@
  <p class="plIntro" id="plIntro"></p>
  <div id="plAlert" role="alert" class="warn" hidden></div>
  <div id="plResults">
-  <div class="plSummary" id="plSummary"></div>
+
   <section class="card plBoard">
    <div class="plBar"><div><div id="plTopic" class="kicker"></div><h2 id="plPeriod"></h2></div><div class="plPager"><button class="plBtn" id="plBack" aria-label="Previous seven days">←</button><span id="plWeek" aria-live="polite"></span><button class="plBtn" id="plNext" aria-label="Next seven days">→</button></div></div>
    <div id="plStrip" role="group" aria-label="Choose a week in the selected date range"></div>
@@ -19,6 +19,9 @@
    <div class="plKey"><span class="p0">✓ Try it</span><span class="p1">● Prepare</span><span class="p2">Ⅱ Review first</span><small>Choose any square to see why.</small></div>
   </section>
   <div id="plDay" role="region" aria-labelledby="plDayHeading"></div>
+  <details class="morePanel"><summary>Compare date ranges by reading</summary>
+   <div class="plSummary" id="plSummary"></div>
+  </details>
   <p id="plSpeak" class="sr" aria-live="polite" aria-atomic="true"></p>
   <details class="card study plMethod"><summary>How are the dates chosen?</summary>
    <p>We calculate where the planets appear from Earth using Astronomy Engine. Each day is sampled at the Los Angeles time above. The readings are an original astrology exercise. The dashboard describes each planet separately. This planner combines several of them for one activity, so a day marked Try it for outreach could say Review first for a pitch. No evidence shows these labels predict success, financial returns or who you’ll meet.</p>

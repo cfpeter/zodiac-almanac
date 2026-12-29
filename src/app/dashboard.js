@@ -90,6 +90,9 @@
  function strip(rows){return '<span aria-hidden="true" class="strip '+(rows.length>14?'long':rows.length>7?'medium':'')+'">'+rows.map(k=>'<i class="t'+k+'"></i>').join('')+'</span>'}
  function detail(i,states){
   const n=states.length,k=states[0],next=states.findIndex(x=>x!==k);
+  const gap=dist(sky[i].s,+sign.value);
+  const areaNames=lifeAreas.filter(a=>i===1||a.ids.includes(i)).map(a=>a.name);
+  const explanation=`<p class="caption">${bodies[i]} in ${signs[sky[i].s]} and ${signs[+sign.value]} are ${gap} sign ${gap===1?'step':'steps'} apart. This gives ${tags[k]} by whole sign at the selected Los Angeles time. ${areaNames.length?'The simple dashboard uses '+bodies[i]+' for '+areaNames.join(', ')+' with different noon angle scores.':''}</p>`;
   const priorWindow=Array.from({length:n},(_,q)=>sample(-1-q,+sign.value)).filter(Boolean);
   const timeline=states.map((v,j)=>j&&states[j-1]!==v?shortdate(series[j].t)+' · '+tags[v]:'').filter(Boolean);
   const desc=next>0?'Next change on '+shortdate(series[next].t)+' to '+tags[states[next]].toLowerCase()+'.':n>1?'No change in the '+n+' daily samples.':'One day selected.';
@@ -98,7 +101,7 @@
    const diff=count-priorWindow.filter(v=>v.types[i]===t).length;
    const delta=priorWindow.length!==n?'—':diff===0?'Even':(diff>0?'▲ ':'▼ ')+Math.abs(Math.round(100*diff/n))+' pp';
    return '<div class="break t'+t+'"><span>'+tag+'</span><span class="track"><i style="width:'+count*100/n+'%"></i></span><span>'+count+'/'+n+'</span><b>'+Math.round(count*100/n)+'%</b><span class="delta">'+delta+'</span></div>'
-  }).join('')+'<p class="caption">'+desc+'</p>'+(timeline.length>1?'<details><summary>All changes</summary>'+timeline.join('<br>')+'</details>':'')+'</section><section><h3>'+areas[(sky[i].s-sign.value+12)%12][0]+'</h3><p>'+guidance[i][k][0]+'</p><p><b>Watch for</b> · '+guidance[i][k][1]+'</p><details class="study"><summary>Why '+bodies[i]+' in '+signs[sky[i].s]+'?</summary>'+blend(i,sky[i].s,(sky[i].s-sign.value+12)%12,false)+(i===1?moonLens(sky[i].s):'')+(sky[i].rx?rxInfo(i,false):'')+'</details><button class="openforecast" data-detail="'+i+'">Open '+bodies[i]+' forecast</button></section></div>'
+  }).join('')+'<p class="caption">'+desc+'</p>'+(timeline.length>1?'<details><summary>All changes</summary>'+timeline.join('<br>')+'</details>':'')+'</section><section><h3>'+areas[(sky[i].s-sign.value+12)%12][0]+'</h3><p>'+guidance[i][k][0]+'</p><p><b>Watch for</b> · '+guidance[i][k][1]+'</p><details class="study"><summary>Why '+bodies[i]+' in '+signs[sky[i].s]+'?</summary>'+explanation+blend(i,sky[i].s,(sky[i].s-sign.value+12)%12,false)+(i===1?moonLens(sky[i].s):'')+(sky[i].rx?rxInfo(i,false):'')+'</details><button class="openforecast" data-detail="'+i+'">Open '+bodies[i]+' forecast</button></section></div>'
  }
  function topicRows(){
   const n=series.length;
@@ -125,7 +128,7 @@
  }
  function setFilter(k){filter=k;cat.value=k;expanded=-1;render()}
  $('#signlist').onclick=e=>{const b=e.target.closest('[data-sign]');if(b){sign.value=b.dataset.sign;filter=-1;expanded=-1;go(3)}};
- order.onchange=compareSigns;
+ order.onchange=()=>{compareSigns();sectionBrief(+sign.value)};
  $('#allTones').onclick=()=>setFilter(-1);
  cat.onchange=()=>setFilter(+cat.value);
  $('#keys').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=+b.dataset.k;setFilter(filter===k?-1:k);$('#keys [data-k="'+k+'"]').focus({preventScroll:true})}};

@@ -6,79 +6,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f8f7f3">
-<title>Zodiac Almanac · Opportunity Planner</title>
-<style>
-/* STYLES */
-</style>
+<title>Zodiac Almanac</title>
+<style id="classicStyle" media="not all">/* CLASSIC */</style>
+<style id="simpleStyle">/* STYLES */</style>
+<style>/* ZONE SEARCH */</style>
 </head>
 <body>
-<div id="zod-guide">
-<header><div class="wrap top">
-<button id="home" type="button" aria-label="Zodiac Almanac dashboard">
-<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="20" cy="20" r="13.5"/><path d="M20 1Q21 18 39 20Q21 22 20 39Q18 22 1 20Q18 18 20 1Z" fill="currentColor"/><path d="m7 7 7 7m12 12 7 7m0-26-7 7M14 26l-7 7"/></svg>
-Zodiac Almanac</button>
-<nav aria-label="Main"><button data-mode="3">Dashboard</button><button data-mode="8">Birth chart</button><button data-mode="7">Sky events</button><button data-mode="5">Opportunities</button><button data-mode="0">Forecast</button><button data-mode="6">Jung</button><button data-mode="4">All signs</button><button data-mode="1">Pair signs</button><button data-mode="2">Planets</button></nav>
-<button id="learn" aria-haspopup="dialog"><span aria-hidden="true">?</span> <span>How it works</span></button>
+<div id="simple">
+<header><div class="wrap">
+<div class="brand"><svg viewBox="-25 -25 50 50" width="41" height="41" stroke="currentColor" fill="none" aria-hidden="true">
+<g id="rays"><path d="M0 -24L2 -10L0 -6L-2 -10Z" fill="currentColor"/><path d="M4 -10L7 -17M-4 -10L-7 -17"/></g>
+<g id="quarter"><use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(90)"/></g>
+<use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#rays" transform="rotate(315)"/><circle r="9"/><circle r="4" fill="currentColor"/></svg>Zodiac Almanac</div>
+<nav><button data-mode="today">Today</button><button data-mode="chart">Birth chart</button><button data-mode="matches">Compatibility</button><button id="full" type="button">Full almanac ↗</button></nav>
+<label class="picker"><span aria-hidden="true"></span><select aria-label="Choose your sign" id="sign"></select></label>
 </div></header>
-<noscript>Open this downloaded HTML in a browser with JavaScript enabled. A document preview may disable the interactive app.</noscript>
-<main class="atlas wrap">
-<div class="mast">
-<div><div class="dateline" id="dateTitle"></div>
-<h1 id="pageTitle">Opportunity planner</h1></div>
-<div id="za-clock">
-<div id="plClockLabel" class="kicker" hidden>Sun sign · Start date · Los Angeles time</div><div id="transitLabel" class="kicker" hidden>Transit date · Los Angeles</div><div class="controls">
-<label class="signbox"><span class="sr">Your Sun sign</span><span id="symbol"></span><select id="dashSign" aria-label="Sun sign"></select></label>
-<div class="datebox"><input id="za-date" aria-label="Los Angeles date" type="date" min="0001-01-01" max="9999-12-31" required><input id="za-time" aria-label="Los Angeles time" type="time" required></div>
-<button type="button" id="za-live" aria-pressed="true">● Live</button></div>
-<div class="status"><span id="za-stamp" class="sr"></span><span id="za-state"></span><button type="button" id="za-repeat" hidden></button></div>
-<div class="warn" id="za-error" role="alert" hidden></div>
-<div class="sub" id="za-note" hidden>Distant dates are estimates. All dates use the Gregorian calendar.</div>
-</div></div>
-<!-- include views/planner.html -->
-<!-- include views/sky.html -->
-<!-- include views/space.html -->
-<!-- include views/connections.html -->
-<!-- include views/sign.html -->
-<!-- include views/birth.html -->
-<!-- include views/events.html -->
-<!-- include views/ideas.html -->
-<!-- include views/jung.html -->
-<!-- include views/dashboard.html -->
-<!-- include views/all-signs.html -->
-<!-- include views/forecast.html -->
-<!-- include views/calendar.html -->
-<footer><span id="aboutText"></span><button type="button" id="explain">Data &amp; calculations</button></footer>
-</main>
-<dialog id="planetPeek" aria-labelledby="planetName">
- <div class="portraitHead"><button id="closePeek" aria-label="Close">×</button>
- <div id="portrait"></div><h2 id="planetName"></h2><div id="place"></div></div>
- <div class="peekBody"><div class="caption" id="peekTime"></div><div id="peekText"></div><button class="openforecast" id="openObject"></button></div>
-</dialog>
-<dialog id="help" aria-labelledby="helpTitle">
-<div class="hrow"><h2 id="helpTitle">How it works</h2><button id="closeHelp" aria-label="Close">×</button></div>
-<h3>Transits and birth charts</h3>
- <p>Transits are the sky positions at the date and time you choose. Natal placements describe the sky at birth. Outside Birth chart the selected Sun sign starts the solar houses. In Birth chart the calculated rising sign starts the whole-sign houses. The app never infers a birth time. Choosing “Plan with this chart” uses calculated birth positions in Opportunities for this session. Return to sign only or clear birth details before reading for another person.</p>
- <p>The positions come from astronomy. Interpretations are symbolic, have no established scientific predictive power and cannot diagnose a person or determine compatibility.</p>
- <h3>What does Connections compare?</h3><p>Open Connections below the sky strip. It uses the date and time in the top controls. You can choose a planet and optionally enter another person’s Sun position. A sign alone only gives a range. Choose Upcoming aspect windows to compare two moving planets or a transit with the birth Sun you entered. For your other natal positions, open Birth chart. The two sections keep their data separate and do not change dashboard scores. The interpretations are for reflection only.</p>
-<h3>What counts as a reading?</h3>
-<p>Your Sun sign is the reference. Each object, from the Sun to Pluto, contributes one reading. The app compares the two signs and assigns a category. The same sky can give Aries both Ease for Venus and Tension for Mercury.</p>
-<div id="rules"></div>
-<h3>What do the numbers mean?</h3>
-<p>Each object counts once, so 3 out of 10 means 30%. A move from 30% to 40% is up 10 percentage points. A topic’s share counts days in the selected window. These are symbolic categories, not probabilities, measurements of energy or predictions of personal events.</p>
-<h3>How do I explore a date?</h3>
-<p>Live follows the current time in Los Angeles. Enter a date or time to pause it. The outlook starts on that date and samples each day at the same local time. On a skipped hour the sample moves to the next hour. Select a bar to move to that date, or choose Go live to return.</p>
-<h3>Where do the positions come from?</h3>
-<p>Astronomy Engine 2.1.19 by Don Cross runs on your device. It calculates apparent geocentric positions and converts them to tropical zodiac signs. The file contains the calculation code and MIT license. There are no data API calls, subscriptions or keys.</p>
-<p>Sky events shows angles between objects by degree. An orb of 2° means the angle differs from its target by 2°. The readings for each Sun sign use whole signs. The forecast uses your Sun sign as the first solar house. A retrograde symbol (℞) means apparent backward motion. The Moon and planets can change signs between daily samples. Month events are approximate.</p>
-<h3>Images and symbols</h3>
-<p>Earth is our viewpoint. The eleven images are reference portraits, shown at different scales to make them easier to identify. The colors in each portrait are separate from the reading colors.</p>
-<p>Images from <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener noreferrer">NASA Science</a>, including Apollo 17, NASA/JPL, MESSENGER, Mariner 10, Juno, Voyager 2 and New Horizons. <a href="https://sdo.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer">Sun courtesy of NASA/SDO and the AIA science team</a>. <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener noreferrer">Moon courtesy of NASA</a>. <a href="https://science.nasa.gov/saturn/" target="_blank" rel="noopener noreferrer">Saturn courtesy of NASA/ESA Hubble</a>. The symbolic interpretations are independent of those sources.</p>
-</dialog>
+<main class="wrap"></main>
+<footer class="wrap">For reflection only. Astrology can’t predict outcomes or guide financial or medical decisions. <br>Calculated on this device with Astronomy Engine.</footer>
+<noscript>Enable JavaScript to calculate your outlook on this device.</noscript>
 </div>
-<script>
-/* ENGINE */
-</script>
-<script>
-/* APPLICATION */
-</script>
+<div id="classic" hidden><!-- FULL --></div>
+<script>/* ENGINE */</script>
+<script>/* APPLICATION */</script>
 </body></html>

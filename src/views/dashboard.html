@@ -1,5 +1,5 @@
 <section id="dashboard">
-<div class="charts">
+<details class="morePanel"><summary>Reading mix &amp; 7–30 day outlook</summary><div class="charts">
 <section class="card mixcard">
 <div class="hrow"><h2>Reading mix</h2><button id="allTones" aria-pressed="true">All 10</button></div>
 <div class="mixgrid"><div id="donut"></div>
@@ -15,7 +15,7 @@
 <div id="scrub" aria-live="polite"></div>
 </section>
 </div>
-<section class="card topiccard">
+</details><section class="card topiccard">
 <div class="hrow"><h2>Readings by topic</h2><select id="category" aria-label="Filter topic readings"><option value="-1">All readings</option><option value="0">Ease</option><option value="1">Tension</option><option value="2">Focus</option><option value="3">Neutral</option></select></div>
 <div class="columns thead"><span>Topic / Planet</span><span>Position</span><span>Reading</span><span id="changeLabel">Since yesterday</span><span id="futureLabel">Next 7 days</span><span></span></div>
 <div id="topics"></div>

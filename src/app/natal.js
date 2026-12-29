@@ -4,13 +4,15 @@
  const locationOptions=zones=>zones.map(z=>'<option value="'+z+'">'+cityLabel(z)+'</option>').join('');
  birthCity.innerHTML='<option value="">Custom coordinates or zone only</option><optgroup label="Quick choices">'+locationOptions(featured)+'</optgroup><optgroup label="Reference locations">'+locationOptions(placeIds.filter(z=>!featured.includes(z)).sort((a,b)=>cityLabel(a).localeCompare(cityLabel(b))))+'</optgroup>';
  btz.innerHTML='<option value="">Select a zone</option><option value="fixed">Known UTC offset</option><option value="UTC">UTC</option>'+placeIds.slice().sort().map(z=>'<option>'+z+'</option>').join('');
+ btz.hidden=true;
+ const syncZone=attachZoneSearch(btz,true);
  $('#bigThree').innerHTML=['Sun · What do I want to grow into?','Moon · What helps me feel nourished?','Rising · How do I enter a new situation?'].map((s,i)=>'<div class="trioRow">'+(i===2?svgIcon('<path d="M2 16h20M5 16a7 7 0 0 1 14 0M12 3v3M3 6l2 2m16-2-2 2M6 20h12"/>'):pic(i))+'<span>'+s+'</span></div>').join('');
  let birthResult=null,chosenBirth=0;
  const bError=msg=>{$('#birthError').textContent=msg;$('#birthError').hidden=!msg};
  function invalidate(clearFold=true){
   if(plUse||plReturn?.chart)plStop();
   $('#plBring').hidden=true;
-  awChart.clear();birthResult=null;bError('');
+  awChart.clear();birthResult=null;birthBrief();bError('');
   $('#birthOverview').hidden=$('#placements').hidden=$('#birthCross').hidden=true;
   $('#birthIntro').hidden=false;
   for(const id of ['birthStamp','birthNotice','birthTrio','birthRows','birthLearn','houseTable','crossList','crossStamp','placementNote','wheelPick','wheelArt','wheelExplain','linkCount','linkList'])$('#'+id).replaceChildren();
@@ -25,12 +27,12 @@
   const z=birthCity.value;
   if(z){[blat.value,blng.value]=placeData[z];btz.value=z}
   else{blat.value='';blng.value='';btz.value=''}
-  invalidate()
+  syncZone();invalidate()
  };
  btz.onchange=()=>invalidate();
  unknownTime.onchange=()=>invalidate();
  function clearBirth(){
-  birthForm.reset();bfold.replaceChildren();invalidate();chosenBirth=0;$('#crossLimit').value='3';
+  birthForm.reset();syncZone();bfold.replaceChildren();invalidate();chosenBirth=0;$('#crossLimit').value='3';
   $('#chartBasics').open=false;$('#wheelHouses').open=false;$('#readWheel').open=false;$('#natalLimit').value='5'
  }
  $('#bornClear').onclick=()=>{clearBirth();bdate.focus()};
@@ -66,18 +68,19 @@
     when=bdate.value+' · '+btime.value+' '+(zoneId==='fixed'?'fixed offset':zoneId)+' · '+offsetLabel(offset)+' · '+new Date(t).toISOString().slice(0,19).replace('T',' ')+' UTC · '+birthPlaceString(loc)
    }
    $('#birthStamp').textContent=when;
-   renderBirth();$('#birthHeading').focus({preventScroll:true});$('#birthOverview').scrollIntoView({block:'start'})
+   renderBirth();$('#birthHeading').focus({preventScroll:true});$('#sectionBrief').scrollIntoView({block:'start'})
   }catch(e){invalidate(false);bError(e.message||'Unable to calculate. Check the details or explore a manual example.')}
  }
  birthForm.onsubmit=e=>{e.preventDefault();calculateBirth()};
  $('#bornDemo').onclick=()=>{
-  clearBirth();bdate.value='2000-01-01';btime.value='12:00';btz.value='UTC';blat.value='51.4779';blng.value='0';calculateBirth()
+  clearBirth();bdate.value='2000-01-01';btime.value='12:00';btz.value='UTC';syncZone();blat.value='51.4779';blng.value='0';calculateBirth()
  };
  const nearEdge=p=>Math.min(p.x%30,30-p.x%30)<.1;
  const psLabel=p=>signs[p.s]+' '+p.deg+(nearEdge(p)?' *':'');
  function birthSigns(i){return birthResult.possible?birthResult.possible[i].map(s=>signs[s]).join(' or '):psLabel(birthResult.ps[i])}
  const birthHouse=i=>birthResult.houseBase==null?null:houseIndex(birthResult.ps[i].s,birthResult.houseBase);
  function renderBirth(){
+  birthBrief();
   const b=birthResult,timed=!!b.ps,r=b.rising,assigned=b.houseBase!=null;
   $('#birthIntro').hidden=true;
   $('#birthOverview').hidden=$('#placements').hidden=false;
@@ -102,7 +105,7 @@
   $('#wheelHouses').hidden=!assigned;
   if(assigned)$('#houseTable').innerHTML=areas.map((a,h)=>{
    const s=(r.s+h)%12,occupants=bodies.filter((_,i)=>birthHouse(i)===h);
-   return '<div><div class="qaLinks">'+qaGo('h'+h,'House '+(h+1))+qaGo('s'+s,signs[s])+'</div><p>'+a[0]+'</p><small>'+(occupants.join(', ')||'No listed bodies')+'</small>'+signFold(s)+'</div>'
+   return '<div><div class="qaLinks">'+qaGo('h'+h,'House '+(h+1))+qaGo('s'+s,signs[s])+'</div><p>'+a[0]+'</p><small>'+(occupants.join(', ')||'No listed bodies')+'</small>'+(h===11?emptyTwelfth(b.houseBase,occupants.length):'')+signFold(s)+'</div>'
   }).join('');
   qaShow(0);updateCross()
  }

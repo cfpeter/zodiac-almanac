@@ -15,7 +15,7 @@
     <label>Longitude<input id="bornLng" type="text" inputmode="text" placeholder="-118.24" aria-describedby="coordHelp"></label>
    </div>
    <p id="coordHelp" class="caption">Use decimal degrees. South and west are negative. Presets use approximate reference locations. Check the coordinates or leave both blank for planets only.</p>
-   <label>Historical time zone<select id="bornZone" aria-describedby="zoneHint"></select></label>
+   <label for="bornZoneSearch">Historical time zone</label><select id="bornZone" aria-describedby="zoneHint"></select>
    <label id="offsetField" hidden>Verified UTC offset at birth<input id="bornOffset" type="text" placeholder="+05:30" maxlength="6"></label>
    <p id="zoneHint" class="caption">Regional zones use this browser’s historical daylight-saving rules. Verify older records, especially before 1970. A fixed offset must already include any daylight saving.</p>
    <label id="foldField" hidden>This clock time occurred twice<select id="bornFold"></select></label>
@@ -38,7 +38,7 @@
   <button type="button" class="sample" id="bornEdit">Edit birth details</button>
  </section>
  </div>
- <section class="card birthSection" id="placements" hidden>
+ <details class="card birthSection morePanel" id="placements" hidden><summary>Explore birth placements, wheel &amp; aspects</summary>
   <div class="kicker">Natal · Tropical zodiac</div>
   <div class="hrow wheelHeading"><h2 id="placementTitle">Birth chart wheel</h2>
    <div id="mapSettings"><label>Natal orb limit <select id="natalLimit"><option value="1">1°</option><option value="3">3°</option><option value="5" selected>5°</option><option value="8">8°</option></select></label></div>
@@ -78,17 +78,17 @@
    <p id="linkCount" class="caption" aria-live="polite"></p><div id="linkList"></div>
   </section>
   <details id="wheelHouses" class="study"><summary>All 12 whole-sign houses</summary><p>House 1 starts at 0° of the rising sign. Each following sign gets a full house, even when it contains no planets. The ascendant itself may fall anywhere in house 1.</p><div id="houseTable"></div></details>
- </section>
- <section class="card birthSection" id="birthCross" hidden>
+ </details>
+ <details class="card birthSection morePanel" id="birthCross" hidden><summary>Transits to your birth chart</summary>
   <div class="hrow"><h2>Transits to the birth chart</h2><label>Maximum orb <select id="crossLimit"><option value="1">1°</option><option value="3" selected>3°</option><option value="5">5°</option><option value="8">8°</option></select></label></div>
   <p id="crossStamp" class="caption"></p>
   <p>Compare each object in the selected sky with each birth placement. Orb is the distance from 0°, 60°, 90°, 120° or 180°. The filter is a choice for exploring, not a measure of influence.</p>
   <section id="birthFinder" class="awFinder" aria-label="Upcoming transit windows for this calculated birth chart"></section>
   <div id="crossList"></div>
- </section>
- <section id="studyLab" class="card birthSection">
+ </details>
+ <details id="studyLab" class="card birthSection morePanel"><summary>Study a placement or try an example</summary>
   <div class="kicker">Manual exploration · Independent of your results</div><h2>Read a placement</h2>
-  <p>Use an example or a placement you already know. Changing these controls has no effect on your chart. The planet suggests a theme, the sign a way of expressing it and the house an area of life.</p>
+  <p>Use an example or a placement you already know. Changing these controls has no effect on your chart. Sky Man Astrology · Viewer notes 4 and 17. Start with nature’s rhythms and a simple sentence combining the planet’s symbolic meaning, its sign and its house.</p>
   <details class="study"><summary>Combine a planet, a sign and a house</summary>
    <div class="brow"><label>Planet<select id="studyPlanet"></select></label><label>Sign<select id="studySign"></select></label><label>House<select id="studyHouse"></select></label></div><div id="studyOutput" aria-live="polite"></div>
   </details>
@@ -99,20 +99,20 @@
   <details class="study"><summary>North Node · A direction for growth</summary>
    <p>The Moon’s orbit crosses the ecliptic at two mathematical points. The North Node marks the northward crossing. Nodes usually move backward through the zodiac. The planet retrograde interpretation doesn’t apply to them.</p>
    <p><strong>Manual only.</strong> This edition has no independently checked node calculation. Choose a house from a trusted chart or explore a hypothetical example. The opposite house can represent a familiar skill to keep while trying something new.</p>
-   <label>Example North Node house<select id="nodeHouse"></select></label><div id="nodeOutput" class="readingNote" aria-live="polite"></div>
+   <details class="study"><summary>Three contrasts without confirmed house numbers</summary><p>Viewer notes 3 also mention practical responsibility and inner life, relationships and doing everything alone, and synthesis and gathering information. Their house assignments are uncertain.</p></details><label>Example North Node house<select id="nodeHouse"></select></label><div id="nodeOutput" class="readingNote" aria-live="polite"></div>
   </details>
   <details class="study"><summary>Pluto · Patterns and possibilities</summary>
    <p>Try a house as a setting for change. There is no prediction of loss or crisis here.</p><label>Example Pluto house<select id="plutoHouse"></select></label><div id="plutoOutput" aria-live="polite"></div>
   </details>
   <details class="study"><summary>House 12 · Creativity, spirituality and intuition</summary>
-   <p>Imagine the planet as a way to explore your private world. A hunch can be an invitation to reflect without becoming evidence.</p>
+   <p>Imagine the planet as a way to explore your private world. For an empty twelfth house, Sky Man suggests looking at the ruler of its sign (viewer notes 2).</p>
    <label>Planet in the 12th house<select id="innerBody"></select></label><div id="innerOutput" class="readingNote" aria-live="polite"></div>
   </details>
   <details class="study"><summary>Natal retrogrades · An inward expression</summary>
-   <label>Example retrograde planet<select id="retroBody"></select></label><div id="retroOutput" aria-live="polite"></div>
+   <p>Sky Man describes natal retrogrades as an inward expression with possible strengths and challenges. He excludes lunar nodes. The Uranus and Neptune examples are Almanac additions.</p><label>Example retrograde planet<select id="retroBody"></select></label><div id="retroOutput" aria-live="polite"></div>
   </details>
-  <p class="credit">Inspiration from the supplied notes on <a href="https://www.tiktok.com/@imtheskyman" target="_blank" rel="noopener noreferrer">Sky Man | Astrology</a>. The Almanac wrote these examples and questions. Its additions include the Water Moons, North Node houses 6–12, Pluto house 8, further retrograde examples and some element pairings. No placement defines a person. Astrology has no established scientific predictive or diagnostic power.</p>
- </section>
+  <p class="credit">Numbered notes summarize the viewer’s account of <a href="https://www.tiktok.com/@imtheskyman" target="_blank" rel="noopener noreferrer">Sky Man | Astrology</a>. These are symbolic interpretations. The Almanac supplies its own exercises, including Water Moons, North Node houses 6–12, additional element pairings and retrograde examples. No placement defines a person. Astrology has no established scientific predictive or diagnostic power.</p>
+ </details>
  <details class="card birthSection study" id="calcNotes"><summary>Methods, reference checks and limits</summary>
  <div class="methodInfo">
 <h3>What is calculated</h3>

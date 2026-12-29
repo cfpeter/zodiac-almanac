@@ -8,15 +8,15 @@ import { Script } from 'node:vm';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const index = join(root, 'docs', 'index.html');
 export const read = path => readFileSync(join(root, 'src', path), 'utf8').replaceAll('\r\n', '\n');
-const styles = ['base', 'app', 'connections', 'window', 'space', 'planner'];
-const models = ['catalog', 'astronomy', 'geometry', 'birth', 'connections', 'windows', 'planner'];
-// The existing UI has shared state. Assemble its parts in initialization order
-// inside a private scope. The model layer can also run without a DOM in tests.
+const styles = ['base', 'app', 'connections', 'window', 'space', 'planner', 'brief'];
+
+const models = ['catalog', 'video-notes', 'astronomy', 'geometry', 'birth', 'connections', 'windows', 'planner', 'life', 'outlook', 'horizon'];
 const app = [
   'controls', 'visual', 'dashboard', 'reflection', 'insights', 'locations',
-  'events', 'places', 'meanings', 'questions', 'wheel', 'natal', 'connections',
-  'transitguide', 'finder', 'spread', 'space', 'planner', 'render'
+  'events', 'meanings', 'questions', 'wheel', 'natal', 'connections',
+  'transitguide', 'finder', 'spread', 'space', 'planner', 'brief', 'render'
 ];
+
 const bundle = (dir, files) => files.map(name =>
   '// ' + dir + '/' + name + '.js\n' + read(dir + '/' + name + '.js')
 ).join('\n');
@@ -25,17 +25,24 @@ export const engineSource = () => read('vendor/astronomy.browser.min.js');
 const inlineHash = source => "'sha256-" + createHash('sha256').update(source).digest('base64') + "'";
 
 export function render() {
-  const css = styles.map(name => read('styles/' + name + '.css')).join('\n')
-    .replace(/url\(\.\.\/assets\/([\w-]+\.webp)\)/g, (_, file) =>
-      'url(data:image/webp;base64,' + readFileSync(join(root, 'src/assets', file)).toString('base64') + ')');
+  const embed = css => css
+    .replace(/url\(\.\.\/assets\/([\w-]+\.(png|webp))\)/g, (_, file, type) =>
+      'url(data:image/' + type + ';base64,' + readFileSync(join(root, 'src/assets', file)).toString('base64') + ')');
+  const css = embed(read('styles/executive.css'));
+  const classic = embed(styles.map(name => read('styles/' + name + '.css')).join('\n'));
   const engine = engineSource();
-  const js = ['(() => {', 'const A = window.Astronomy;', modelSource(), bundle('app', app), '})();'].join('\n');
+  const js = ['(() => {', 'const A = window.Astronomy;', modelSource(), read('app/places.js'), read('app/zone-search.js'), read('app/sky-panel.js'), read('app/placement-cards.js'),
+    'function initClassic(){', bundle('app', app),
+    'return {open(s){if(+sign.value!==s){dashSign.value=s;dashSign.onchange()} tick();render()},sign:()=>+sign.value}}',
+    read('app/life.js'), read('app/executive.js'), '})();'].join('\n');
   for (const code of [engine, js]) {
     if (/<\/script/i.test(code)) throw new Error('Unexpected script closing tag in source');
     new Script(code); // Fail before writing an invalid bundle.
   }
-  const page = read('index.html')
+  const page = read('index.html').replace('<!-- FULL -->', () => read('views/full.html'))
+    .replace('/* CLASSIC */', () => classic)
     .replace(/<!-- include (views\/[\w-]+\.html) -->/g, (_, path) => read(path))
+    .replace('/* ZONE SEARCH */', () => read('styles/zone-search.css'))
     .replace('/* STYLES */', () => css)
     .replace('/* ENGINE */', () => engine)
     .replace('/* APPLICATION */', () => js);

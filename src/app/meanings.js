@@ -29,13 +29,14 @@
  };
  function elementPair(a,b){
   const x=a%4,y=b%4;
-  const lines=partners[[x,y].sort().join('')]||[
+  const key=[x,y].sort().join(''),recorded=elementVideo(a,b);
+  const lines=partners[key]||[
    ['Shared enthusiasm can make it easy to begin.','Two quick starts can compete for attention.','What will you finish together?'],
    ['Shared routines can make things dependable.','A familiar solution can crowd out new ideas.','What could you change without losing stability?'],
    ['Conversation can help both people think.','Talking can take the place of doing.','What will you try after this conversation?'],
    ['Sensitivity can make space for an honest exchange.','It can be tempting to assume you already know what someone feels.','What could you ask instead?']
   ][x];
-  return '<div class="readingNote"><h3>'+els[x]+' and '+els[y]+' together</h3><p>'+lines[0]+' '+lines[1]+'</p><p><em>'+lines[2]+'</em></p></div>'
+  return '<div class="readingNote"><h3>'+els[x]+' and '+els[y]+' together</h3>'+recorded+'<p><b>Almanac reflection</b> · '+(recorded?'':lines[0]+' ')+lines[1]+'</p><p><em>'+lines[2]+'</em></p></div>'
  }
  const planetText=[
  'The Sun represents purpose and a capacity you may develop over time. What would you like to practice becoming?',
@@ -49,20 +50,11 @@
  'Neptune represents imagination and sensitivity. Which parts of a dream would you like to check against experience?',
  'Pluto symbolizes change in deeply held patterns. What are you ready to reconsider at your own pace?'
  ];
- const nourishment=[
- 'Starting something active could be refreshing. If going it alone starts to feel isolating, invite someone along.',
- 'Familiar comforts and routines can be soothing. A small variation can keep comfort from turning into resistance to change.',
- 'Learning and conversation can help. If every feeling turns into a theory, try naming one sensation before explaining it.',
- 'A familiar space might feel comforting. Check whether there is room for your own needs alongside caring for others.',
- 'Play and appreciation can feel nourishing. A private moment of creativity can help when attention starts to feel necessary.',
- 'Order and usefulness may bring relief. If tidying never feels finished, try stopping when one area works a little better.',
- 'Companionship and beauty may help you settle. Notice whether keeping things pleasant leaves a personal wish unspoken.',
- 'An honest exchange in a trusted setting might feel grounding. Take a break when reflection starts going in circles.',
- 'Freedom and discovery can restore perspective. Check whether the next adventure leaves room for an existing promise.',
- 'Progress on a meaningful goal can be satisfying. Make room for a feeling that finishing a task cannot address.',
- 'Independent thought and a shared vision may be energizing. Pause to notice someone nearby who may want a little attention.',
- 'Music or quiet imagination might be restorative. Give the pause an ending so there is time to return to everyday needs.'
- ];
+ const waterMoonExercises={
+  3:'A familiar space might feel comforting. Check whether there is room for your own needs alongside caring for others.',
+  7:'An honest exchange in a trusted setting might feel grounding. Take a break when reflection starts going in circles.',
+  11:'Music or quiet imagination might be restorative. Give the pause an ending so there is time to return to everyday needs.'
+ };
  const rxNatal=['','',
  'Independent thinking may take time to translate into words. Try sharing a draft and asking what came across.',
  'A personal sense of beauty can coexist with creative self-doubt. Make one version for your own enjoyment.',
@@ -95,7 +87,7 @@
  'Try trading the need to impress for a moment of play. What would be fun even if nobody saw it?',
  'A rigid routine might become a more flexible one. Which part of the day could work with less effort?',
  'Where could control give way to earned trust? What small agreement would make that possible?',
- 'A shared obligation might benefit from an honest discussion. What responsibility needs a clearer agreement?',
+ 'What do you notice about your emotional defenses?',
  'A belief that once helped might deserve another look. What evidence would make room for a different view?',
  'Try writing your own definition of success. What would count if status disappeared from the equation?',
  'Look beyond fitting into a group. What contribution would feel honest even if it were unusual?',
@@ -120,29 +112,31 @@
  function signFold(s){return '<details class="study"><summary>Inside '+signs[s]+' · '+els[s%4]+' and its shadow</summary>'+signBio(s)+'</details>'}
  function moonDetail(s){
   const [title,action,q]=moonIdeas[s],water=s%4===3;
-  return '<div class="moonNote"><b>Moon in '+signs[s]+' · '+title+'</b><p>'+nourishment[s]+'</p><p><b>Try it</b> · '+action+'</p><p><em>'+q+'</em></p>'+(water?'<small>Original Water Moon exercise from the Almanac. The video notes did not cover this Moon sign.</small>':'')+'</div>'
+  return '<div class="moonNote"><b>Moon in '+signs[s]+' · '+title+'</b>'+(water?'<p>'+waterMoonExercises[s]+'</p>':moonVideo(s))+'<p><b>Almanac exercise</b> · '+action+'</p><p><em>'+q+'</em></p>'+(water?'<small>Original Water Moon exercise from the Almanac. The video notes did not cover this Moon sign.</small>':'')+'</div>'
  }
- function learnedHouse(i,h){
+ function learnedHouse(i,h,natal=false){
   if(h==null)return '';
-  return (i===9?'<div class="readingNote"><b>Pluto · A pattern to revisit</b><p>'+plutoGrowth[h]+'</p></div>':'')+(h===11?'<div class="readingNote"><b>House 12 · Imagination and solitude</b><p>'+innerKeys[i]+'</p></div>':'')
+  return (i===9?'<div class="readingNote"><b>Pluto · A pattern to revisit</b>'+(natal?plutoVideo(h):'')+'<p>Almanac reflection · '+plutoGrowth[h]+'</p></div>':'')+(h===11?'<div class="readingNote"><b>House 12 · Imagination and solitude</b>'+(natal?keyVideo(i):'')+'<p>Almanac exercise · '+innerKeys[i]+'</p></div>':'')
  }
  function rxInfo(i,natal){
-  return '<p><b>Retrograde ℞</b> · Apparent backward motion from Earth carries no automatic penalty. '+(natal?'One symbolic reading turns the theme inward. '+rxNatal[i]:'For this transit, consider a review. '+rxFocus[i])+'</p>'
+  const intro='<p><b>Retrograde ℞</b> · Apparent backward motion from Earth carries no automatic penalty. ';
+  if(!natal)return intro+'For this transit, consider a review. '+rxFocus[i]+'</p>';
+  return intro+'One symbolic reading turns the theme inward.</p>'+retroVideo(i)+'<p>Almanac reflection · '+rxNatal[i]+'</p>'
  }
  function blend(i,s,h,natal){
   const where=h==null?'':(natal?'Whole-sign house ':'Solar house ')+(h+1)+' · '+areas[h][0];
-  return '<div class="blend"><b>'+bodies[i]+' in '+signs[s]+'</b>'+(where?'<p class="houseTag">'+where+'</p>':'')+'<p>'+planetText[i]+'</p><p>Try exploring '+themes[i][0].toLowerCase()+' through '+signStyle[s]+(where?' in the area of '+areas[h][0].toLowerCase():'')+'.</p>'+(h==null?'':'<p><em>'+areas[h][2]+'</em></p>')+learnedHouse(i,h)+'</div>'
+  return '<div class="blend"><b>'+bodies[i]+' in '+signs[s]+'</b>'+(where?'<p class="houseTag">'+where+'</p>':'')+'<p>'+planetText[i]+'</p><p>Try exploring '+themes[i][0].toLowerCase()+' through '+signStyle[s]+(where?' in the area of '+areas[h][0].toLowerCase():'')+'.</p>'+(h==null?'':'<p><em>'+areas[h][2]+'</em></p>')+learnedHouse(i,h,natal)+'</div>'
  }
  function lensInfo(s,rs){
   const r=ruling[s];
-  return '<div class="readingNote"><b>'+signs[s]+' rising · A two-way lens</b><p>Imagine entering a room and noticing '+voices[s]+' first. Others might also notice that quality in your approach. Does the first impression go both ways?</p><p>In traditional rulership, '+bodies[r]+' rules '+signs[s]+'. '+(rs==null?'Its sign would add another perspective.':'In '+signs[rs]+', its theme of '+themes[r][0].toLowerCase()+' can bring '+signStyle[rs]+' to this first encounter.')+'</p></div>'
+  return '<div class="readingNote"><b>'+signs[s]+' rising · A two-way lens</b>'+videoNote('13–14','The rising sign is like a personal sunrise. It may shape what you notice and how others see you. For '+signs[s]+', one possible focus is '+videoRising[s]+'. The ruler’s sign adds another perspective.')+'<p>In traditional rulership, '+bodies[r]+' rules '+signs[s]+'. '+(rs==null?'Its sign would add another perspective.':'In '+signs[rs]+', its theme of '+themes[r][0].toLowerCase()+' can bring '+signStyle[rs]+' to this first encounter.')+'</p></div>'
  }
  function contextSign(a){
   const box=$('#contextSign');
   box.hidden=![0,3,5,7].includes(mode)||!isValid;
   if(box.hidden)return;
   $('#contextTitle').textContent=signs[a]+' · '+els[a%4]+' · '+shadowStories[a][0]+' and '+shadowStories[a][1].toLowerCase();
-  $('#contextBio').innerHTML=signBio(a)+'<p class="caption">The Sun sign is a chosen reference for this view. People born in different months under one sign do not need separate types. A chart can be explored as a whole.</p>'
+  $('#contextBio').innerHTML=signBio(a)+'<p class="caption">The Sun sign is a chosen reference for this view. </p>'+videoNote(9,'Birth month alone does not divide a sign into two personality types. Decans are three divisions of a sign. Houses, other planets and their relationships also matter.')
  }
  function studySetup(){
   $('#studyPlanet').innerHTML=$('#innerBody').innerHTML=opt(bodies);
@@ -155,9 +149,9 @@
    $('#rulerLabel').textContent='Sign of '+bodies[ruling[r]]+' (ruler)';
    $('#riseOutput').innerHTML=lensInfo(r,+$('#rulerSign').value)+signFold(r);
    const n=+$('#nodeHouse').value,ph=+$('#plutoHouse').value,b=+$('#innerBody').value;
-   $('#nodeOutput').innerHTML='<b>House '+(n+1)+' · '+areas[n][0]+'</b><p>Opposite house '+((n+6)%12+1)+' · '+areas[(n+6)%12][0]+'</p><p>'+growthNode[n]+'</p>'+(n>4?'<small>Almanac extension beyond the five reviewed examples.</small>':'');
-   $('#plutoOutput').innerHTML='<p>'+plutoGrowth[ph]+'</p>'+(ph===7?'<small>Almanac extension for house 8.</small>':'');
-   $('#innerOutput').innerHTML='<b>'+bodies[b]+'</b> · '+innerKeys[b];
+   $('#nodeOutput').innerHTML='<b>House '+(n+1)+' · '+areas[n][0]+'</b><p>Opposite house '+((n+6)%12+1)+' · '+areas[(n+6)%12][0]+'</p>'+videoNote(3,videoNode[n])+'<p>Almanac reflection · '+growthNode[n]+'</p>'+(n>4?'<small>Almanac example only. The notes give no reliable assignment for this house.</small>':'');
+   $('#plutoOutput').innerHTML=plutoVideo(ph)+'<p>Almanac reflection · '+plutoGrowth[ph]+'</p>';
+   $('#innerOutput').innerHTML='<b>'+bodies[b]+'</b>'+keyVideo(b)+'<p>Almanac exercise · '+innerKeys[b]+'</p>';
    $('#retroOutput').innerHTML=rxInfo(+$('#retroBody').value,true);
   };
   $('#retroBody').innerHTML=bodies.map((b,i)=>i>=2?'<option value="'+i+'">'+b+'</option>':'').join('');

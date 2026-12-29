@@ -32,10 +32,10 @@
  shadowNav.innerHTML=signs.map((s,k)=>'<button type="button" data-shadow="'+k+'" aria-controls="story" aria-pressed="false">'+glyph(k)+'<span>'+s+'</span></button>').join('');
  function paintStory(k){
   if(k===explored)return;
-  explored=k;
+  explored=k;jungBrief();
   const [gift,excess,scene,turn,tryIt,q]=shadowStories[k];
   all('[data-shadow]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.shadow===k));
-  $('#story').innerHTML='<div class="storyTitle">'+glyph(k)+'<div><div class="kicker">'+signs[k]+' · '+els[k%4]+'</div><h3>'+gift+' and '+excess.toLowerCase()+'</h3></div></div><p class="storyContext">'+signText[k]+' '+elementText[k%4]+'</p><div class="storySteps">'+[['A strength',scene],['Taken too far',turn],['A way to rebalance',tryIt]].map(([heading,copy])=>'<div><b>'+heading+'</b><p>'+copy+'</p></div>').join('')+'</div><div class="ask"><b>Optional reflection</b> '+q+'</div>';
+  $('#story').innerHTML='<div class="storyTitle">'+glyph(k)+'<div><div class="kicker">'+signs[k]+' · '+els[k%4]+'</div><h3>'+gift+' and '+excess.toLowerCase()+'</h3></div></div>'+(k===5?videoNote(19,'The wish to improve can become perfectionism. Learning has value even when an attempt fails.'):'')+'<p class="storyContext">'+signText[k]+' '+elementText[k%4]+'</p><div class="storySteps">'+[['A strength',scene],['Taken too far',turn],['A way to rebalance',tryIt]].map(([heading,copy])=>'<div><b>'+heading+'</b><p>'+copy+'</p></div>').join('')+'</div><div class="ask"><b>Optional reflection</b> '+q+'</div>';
  }
  shadowNav.onclick=e=>{const b=e.target.closest('[data-shadow]');if(b)paintStory(+b.dataset.shadow)};
  function shadowSelection(a){

@@ -47,6 +47,7 @@
  }
  function plDetail(){
   const d=plRows[plIndex],r=d.readings[plSel],k=r.label,g=plGoals[plSel],s=+sign.value;
+  plannerBrief();
   const decision=g.steps[k],points=r.pos+' support · '+r.neg+' caution';
   const which=plUse?'Your birth chart':signs[s]+' Sun sign';
   const when=plFull(d);
@@ -87,11 +88,13 @@
    const distinct=g.ids.filter(i=>!other.ids.includes(i)).map(i=>bodies[i]).join(' and '),extra=other.ids.filter(i=>!g.ids.includes(i)).map(i=>bodies[i]).join(' and ');
    tip='<div class="plCompare"><b>Same day, different activity</b><p>'+other.title+' · '+plNames[label]+'. '+other.steps[label][0]+'. This row uses '+extra+' in place of '+distinct+', so the balance changes.</p><button id="plSwitch" type="button">Compare '+other.short.toLowerCase()+' →</button></div>';
   }
+  const whyOpen=$('#plDay .plWhy')?.open;
   $('#plDay').innerHTML='<section class="plReading card"><div class="plBar">'+plLabelHtml(k)+'<span class="plClock">'+when+'</span></div><div class="kicker">'+which+' · '+g.title+'</div><h2 id="plDayHeading" tabindex="-1">'+decision[0]+'</h2><p>'+decision[1]+'</p>'+
   '<div class="plQuote"><b>Something you could say</b><p>“'+g.line+'”</p></div><p><b>Real-world check</b> · '+g.reality+'</p>'+tip+
   '<div class="plLinks"><button class="plBtn" type="button" id="plSee">See this sky ↗</button><button class="plBtn" type="button" id="plOther">Compare another day ↑</button></div></section>'+
-  '<section class="card plWhy"><div class="plBar"><h2>Why this reading?</h2><span class="caption">'+points+'</span></div><p>'+recap+'</p><p class="plWhyNote">'+note+'</p><ul>'+signals+'</ul>'+contact+
-  (shifts.length?'<p><b>Since '+plDate(plIndex-1)+'</b> · '+shifts.join(' ')+'</p>':'')+(d.hint?'<p>'+d.hint+'</p>':'')+'<small>Orb means distance from the target angle. '+(plUse?'Natal means fixed at birth. Sign fallback means no qualifying natal angle.':'Sun sign only. Exact angles to a birth position are unknown.')+'</small></section>';
+  '<details class="card plWhy"><summary>Why this reading? · '+points+'</summary><p>'+recap+'</p><p class="plWhyNote">'+note+'</p><ul>'+signals+'</ul>'+contact+
+  (shifts.length?'<p><b>Since '+plDate(plIndex-1)+'</b> · '+shifts.join(' ')+'</p>':'')+(d.hint?'<p>'+d.hint+'</p>':'')+'<small>Orb means distance from the target angle. '+(plUse?'Natal means fixed at birth. Sign fallback means no qualifying natal angle.':'Sun sign only. Exact angles to a birth position are unknown.')+'</small></details>';
+  if(whyOpen)$('#plDay .plWhy').open=true;
   $('#plSpeak').textContent=when+' · '+g.title+' · '+plNames[k]+'. '+decision[0]+'. '+points;
   if(alt!==-1)$('#plSwitch').onclick=()=>plChoose(plIndex,alt,true);
   $('#plSee').onclick=()=>{
@@ -141,7 +144,7 @@
   const invalid=date<'1800-01-01'||date>'2200-12-31'||!(n>=1&&n<=92)||base+(n-1)*oneDay>Date.UTC(2200,11,31,12);
   $('#plAlert').hidden=!invalid;$('#plResults').hidden=invalid;$('#plPrint').disabled=invalid;
   $('#plChart').textContent=plUse?'Return to sign only':birthResult?.ps?'Use my birth chart':'Add a birth chart';
-  $('#plIntro').textContent=(plUse?'Using calculated birth positions. Choose “Return to sign only” before reading for someone else.':'Sun sign only. You can start with just someone’s sign.')+' Choose a square to see why an activity fits that day. Each reading uses one Los Angeles time per day. These symbolic prompts can’t predict outcomes.';
+  $('#plIntro').textContent=(plUse?'Using this device’s chart. Return to sign only to change people. ':'')+'Select a square to explore an activity. One sample per day in Los Angeles time. For reflection only.';
   if(invalid){$('#plAlert').textContent='Choose a range of 1–92 days, including both dates, within 1800–2200.';return}
   const key=[instant,n].join('/');
   if(key!==plKey){
@@ -182,7 +185,7 @@
   else if(plRun!=null&&+plRun>=0)plChoose(+plRun,plSel,true)
  });
  plGoal.onchange=()=>{plSel=+plGoal.value;planView()};
- plRange.onchange=plEnd.onchange=()=>{plIndex=0;planView()};
+ plRange.onchange=plEnd.onchange=()=>{plIndex=0;render()};
  function plPage(direction){
   const active=document.activeElement;
   plChoose(plIndex+7*direction,plSel);

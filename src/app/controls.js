@@ -10,7 +10,7 @@
  let mode=5,live=true,instant=Date.now(),sky=[],cacheMonth='',eventName='',isValid=true;
  const skyRows=bodies.map((name,i)=>{
   const b=document.createElement('button');b.type='button';b.className='pos';
-  b.onclick=()=>{body.value=i;mode=0;eventName='';render();body.focus()};
+  b.onclick=()=>{body.value=i;mode=0;eventName='';render();body.focus({preventScroll:true});window.scrollTo(0,0)};
   $('.positions').appendChild(b);return b
  });
  function planetTable(){
@@ -142,7 +142,7 @@
    for(const item of events){
     const b=document.createElement('button');b.type='button';b.className='eventrow';
     b.innerHTML='<span>'+new Intl.DateTimeFormat('en-US',{timeZone:zone,month:'short',day:'numeric'}).format(item.t)+'</span><span>'+item.name+'</span><span>'+clockFmt.format(item.t)+'</span>';
-    b.onclick=()=>{live=false;mode=0;body.value=item.i;eventName=item.name;cal.open=false;update(item.t);body.focus()};
+    b.onclick=()=>{live=false;mode=0;body.value=item.i;eventName=item.name;cal.open=false;update(item.t);body.focus({preventScroll:true});window.scrollTo(0,0)};
     list.appendChild(b)
    }
    const note=document.createElement('div');note.className='foot';note.textContent='Selected events · Approximate Pacific times · Eclipses use global peak times.'+(+day.value.slice(0,4)>4000?' Pluto is omitted from this event list.':'');list.appendChild(note);

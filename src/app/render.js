@@ -4,10 +4,13 @@
   $('#za-sky').hidden=mode!==2||!isValid;$('#za-read').hidden=mode===2||(!isValid&&mode===0);
   $('#za-planet-label').hidden=mode!==0;$('#za-other-label').hidden=mode!==1;
   layout();
+  if(mode===2&&isValid)planetTable();
+  sectionBrief(+sign.value);
   if(mode>=3){calendar();return}
   if(!isValid&&mode!==1)return;
   calendar();
-  if(mode===2){planetTable();return}
+  if(mode===2)return;
+  $('#readingLabel').textContent=mode===1?'Explore both signs, their rulers and the wheel':'Why this forecast? · Placement, wheel and examples'
   const a=+sign.value,iBody=chosen(),p=sky[iBody],b=mode?+other.value:p.s,d=dist(a,b),t=tone[d],h=(b-a+12)%12;
   const name=bodies[iBody],ruler=bodies[ruling[a]],selected=signs[a],automatic=body.value==='auto';
   body.options[0].textContent='Auto · '+ruler;

@@ -2,7 +2,7 @@
  const smIndices=[2,3,10,4,5,6,7,8,9];
  smA.innerHTML=smB.innerHTML=opt(bodies);smA.value=0;smB.value=1;
  smFocus.innerHTML=smIndices.map(i=>'<option value="'+i+'">'+extraNames[i]+'</option>').join('');smFocus.value=10;
- let smSolar=false,smPrevMode=-1,smOrbitsCache=null,smLast='';
+ let smSolar=false,smOrbitsCache=null,smLast='';
  const smX=(a,r)=>[320+r*Math.cos(a*Math.PI/180),320-r*Math.sin(a*Math.PI/180)];
  const smXYZ=(v)=>Math.hypot(v.x,v.y,v.z);
  const smPlace=(a,r)=>smX(a,r).map(x=>x.toFixed(2)).join(' ');
@@ -106,8 +106,7 @@
  }
  function smRender(){
   sm.hidden=!isValid||mode===8||mode===1;
-  if(mode!==smPrevMode&&mode===2)sm.open=true;
-  smPrevMode=mode;
+
   if(sm.hidden)return;
   $('#smSummary').textContent='Earth & solar system · '+human.format(instant);
   if(!sm.open)return;
