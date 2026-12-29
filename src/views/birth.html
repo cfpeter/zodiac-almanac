@@ -1,0 +1,145 @@
+<section id="birthView" hidden>
+ <div class="birthCols">
+ <section class="card birthInputs">
+  <div class="kicker">Local calculation · 1900–2099</div><h2>Birth details</h2>
+  <p class="caption">Use the date and clock time recorded at the birthplace. The Los Angeles clock above controls transits only.</p>
+  <form id="birthForm" autocomplete="off" novalidate>
+   <div class="brow">
+   <label>Birth date<input id="bornDay" type="date" min="1900-01-01" max="2099-12-31" required></label>
+   <label>Local time<input id="bornTime" type="time" step="60"></label>
+   </div>
+   <label class="checkLine"><input type="checkbox" id="noClock"> I don’t know the time</label>
+   <label>Birthplace or reference city<select id="bornCity"></select></label>
+   <div class="brow">
+    <label>Latitude<input id="bornLat" type="text" inputmode="text" placeholder="34.05" aria-describedby="coordHelp"></label>
+    <label>Longitude<input id="bornLng" type="text" inputmode="text" placeholder="-118.24" aria-describedby="coordHelp"></label>
+   </div>
+   <p id="coordHelp" class="caption">Use decimal degrees. South and west are negative. Presets use approximate reference locations. Check the coordinates or leave both blank for planets only.</p>
+   <label>Historical time zone<select id="bornZone" aria-describedby="zoneHint"></select></label>
+   <label id="offsetField" hidden>Verified UTC offset at birth<input id="bornOffset" type="text" placeholder="+05:30" maxlength="6"></label>
+   <p id="zoneHint" class="caption">Regional zones use this browser’s historical daylight-saving rules. Verify older records, especially before 1970. A fixed offset must already include any daylight saving.</p>
+   <label id="foldField" hidden>This clock time occurred twice<select id="bornFold"></select></label>
+   <p id="birthError" class="warn" role="alert" hidden></p>
+   <div class="birthActions"><button type="submit" class="solid">Calculate chart</button><button type="button" id="bornClear">Clear birth data</button></div>
+   <p class="caption">Birth details stay here. You can choose to use calculated positions in Opportunities. No account, location lookup, network requests or saved profile. Use Clear before sharing your screen.</p>
+  </form>
+ </section>
+ <section class="card" id="birthIntro">
+  <div class="skyBand"><div class="kicker">Three perspectives</div><h2>One chart, different questions</h2></div>
+  <div id="bigThree"></div>
+  <p>Astrology treats the Moon and rising sign as more instinctive and the Sun as something to develop. A whole chart offers many perspectives, even for people born in the same sign in different months.</p>
+  <button type="button" id="bornDemo" class="sample">Try a sample · Greenwich, 2000</button>
+  <p class="caption">Uses January 1 at 12:00 UTC. The sample fills the form and can be cleared.</p>
+ </section>
+ <section class="card" id="birthOverview" hidden>
+  <div class="kicker">Natal · Tropical zodiac</div><h2 id="birthHeading" tabindex="-1">Your birth sky</h2>
+  <p class="caption" id="birthStamp"></p><div id="birthNotice"></div><div id="birthTrio"></div>
+  <button class="sample" id="plBring" hidden type="button">Plan with this chart →</button>
+  <button type="button" class="sample" id="bornEdit">Edit birth details</button>
+ </section>
+ </div>
+ <section class="card birthSection" id="placements" hidden>
+  <div class="kicker">Natal · Tropical zodiac</div>
+  <div class="hrow wheelHeading"><h2 id="placementTitle">Birth chart wheel</h2>
+   <div id="mapSettings"><label>Natal orb limit <select id="natalLimit"><option value="1">1°</option><option value="3">3°</option><option value="5" selected>5°</option><option value="8">8°</option></select></label></div>
+  </div>
+  <p class="caption" id="placementNote"></p>
+  <details class="study" id="chartBasics"><summary>New to charts? What do these words mean?</summary>
+   <div id="basicTerms"></div>
+   <p><b>Natal</b> means at birth. A <b>transit</b> is a position in the sky at the date you select above.</p>
+   <p>A <b>degree</b> (°) is 1/360 of the circle. Each sign covers 30°. An angular minute (′) is 1/60 of a degree.</p>
+   <p>The <b>measured angle</b> is the shorter distance around the circle between two positions. An <b>aspect</b> compares that angle to a target. The difference is called the <b>orb</b>. A 2° orb means the angle is 2° away from the target.</p>
+   <div id="basicAngles"></div>
+   <p><b>Retrograde</b> (℞) means that a planet appears to move backward from Earth. It still follows its orbit. A <b>station</b> is when the apparent direction is changing.</p>
+   <p>The angles come from calculations. The symbolic questions are optional ways to reflect. They cannot tell you what will happen or who is compatible with you.</p>
+  </details>
+  <div class="placementGrid">
+   <section id="mapPanel" aria-label="Interactive natal wheel">
+    <div id="wheelArt" role="group" aria-label="Choose a birth planet. Select a planet, sign, house number or aspect. The same choices are in Explore your chart."></div>
+    <p id="wheelExplain" class="caption"></p>
+    <details class="study" id="readWheel"><summary>How do I read this wheel?</summary>
+     <p>Choose a two-letter planet button, a sign name, a house number or an aspect line. You can also use Explore your chart for the same questions. Follow its short line to the dot marking the exact position used here. Labels may move to avoid overlaps. The smaller dots repeat those angles for drawing the aspects.</p>
+     <p>The outer band divides the sky into 12 equal signs, going counterclockwise. Each short tick marks 1°, each longer tick 5°. You can find every placement in words below.</p>
+     <p>Lines connect planets at five common angles. A ring marks a conjunction, where two objects are close in the sky. Bolder lines show the selected aspect or links to the selected planet. The colors distinguish angles and elements without rating them.</p>
+     <div class="angleKey"><span>Conjunction 0°</span><span>Sextile 60°</span><span>Square 90°</span><span>Trine 120°</span><span>Opposition 180°</span></div>
+     <p>For example, if two bodies are 88° apart, their distance from a 90° square is 2°. This difference is called the orb. A smaller limit shows fewer pairs.</p>
+    </details>
+   </section>
+   <div class="wheelRead">
+    <label id="wheelSelectLabel">Explore your chart · Q&A<select id="wheelPick" aria-controls="birthLearn"></select></label>
+    <section id="birthLearn" aria-live="polite" tabindex="-1"></section>
+    <button type="button" class="sample" id="backWheel">Return to the wheel</button>
+   </div>
+   <div id="placeList"><h3>All birth placements</h3><div id="birthRows" role="group" aria-label="Natal objects"></div></div>
+  </div>
+  <section id="linkPanel">
+   <h3>All natal aspects</h3>
+   <p>Natal means at birth. An aspect is an angle between two bodies. In a symbolic reading, it asks how two themes might interact. Orb measures how far the angle is from the target. These are relationships within the birth sky only.</p>
+   <p id="linkCount" class="caption" aria-live="polite"></p><div id="linkList"></div>
+  </section>
+  <details id="wheelHouses" class="study"><summary>All 12 whole-sign houses</summary><p>House 1 starts at 0° of the rising sign. Each following sign gets a full house, even when it contains no planets. The ascendant itself may fall anywhere in house 1.</p><div id="houseTable"></div></details>
+ </section>
+ <section class="card birthSection" id="birthCross" hidden>
+  <div class="hrow"><h2>Transits to the birth chart</h2><label>Maximum orb <select id="crossLimit"><option value="1">1°</option><option value="3" selected>3°</option><option value="5">5°</option><option value="8">8°</option></select></label></div>
+  <p id="crossStamp" class="caption"></p>
+  <p>Compare each object in the selected sky with each birth placement. Orb is the distance from 0°, 60°, 90°, 120° or 180°. The filter is a choice for exploring, not a measure of influence.</p>
+  <section id="birthFinder" class="awFinder" aria-label="Upcoming transit windows for this calculated birth chart"></section>
+  <div id="crossList"></div>
+ </section>
+ <section id="studyLab" class="card birthSection">
+  <div class="kicker">Manual exploration · Independent of your results</div><h2>Read a placement</h2>
+  <p>Use an example or a placement you already know. Changing these controls has no effect on your chart. The planet suggests a theme, the sign a way of expressing it and the house an area of life.</p>
+  <details class="study"><summary>Combine a planet, a sign and a house</summary>
+   <div class="brow"><label>Planet<select id="studyPlanet"></select></label><label>Sign<select id="studySign"></select></label><label>House<select id="studyHouse"></select></label></div><div id="studyOutput" aria-live="polite"></div>
+  </details>
+  <details class="study"><summary>Rising sign and its traditional ruler</summary>
+   <p>The ascendant is where the zodiac meets the eastern horizon at birth. If the time is uncertain, use this as an example only.</p>
+   <div class="brow"><label>Example rising sign<select id="riseSign"></select></label><label><span id="rulerLabel"></span><select id="rulerSign"></select></label></div><div id="riseOutput" aria-live="polite"></div>
+  </details>
+  <details class="study"><summary>North Node · A direction for growth</summary>
+   <p>The Moon’s orbit crosses the ecliptic at two mathematical points. The North Node marks the northward crossing. Nodes usually move backward through the zodiac. The planet retrograde interpretation doesn’t apply to them.</p>
+   <p><strong>Manual only.</strong> This edition has no independently checked node calculation. Choose a house from a trusted chart or explore a hypothetical example. The opposite house can represent a familiar skill to keep while trying something new.</p>
+   <label>Example North Node house<select id="nodeHouse"></select></label><div id="nodeOutput" class="readingNote" aria-live="polite"></div>
+  </details>
+  <details class="study"><summary>Pluto · Patterns and possibilities</summary>
+   <p>Try a house as a setting for change. There is no prediction of loss or crisis here.</p><label>Example Pluto house<select id="plutoHouse"></select></label><div id="plutoOutput" aria-live="polite"></div>
+  </details>
+  <details class="study"><summary>House 12 · Creativity, spirituality and intuition</summary>
+   <p>Imagine the planet as a way to explore your private world. A hunch can be an invitation to reflect without becoming evidence.</p>
+   <label>Planet in the 12th house<select id="innerBody"></select></label><div id="innerOutput" class="readingNote" aria-live="polite"></div>
+  </details>
+  <details class="study"><summary>Natal retrogrades · An inward expression</summary>
+   <label>Example retrograde planet<select id="retroBody"></select></label><div id="retroOutput" aria-live="polite"></div>
+  </details>
+  <p class="credit">Inspiration from the supplied notes on <a href="https://www.tiktok.com/@imtheskyman" target="_blank" rel="noopener noreferrer">Sky Man | Astrology</a>. The Almanac wrote these examples and questions. Its additions include the Water Moons, North Node houses 6–12, Pluto house 8, further retrograde examples and some element pairings. No placement defines a person. Astrology has no established scientific predictive or diagnostic power.</p>
+ </section>
+ <details class="card birthSection study" id="calcNotes"><summary>Methods, reference checks and limits</summary>
+ <div class="methodInfo">
+<h3>What is calculated</h3>
+<p>Astronomy Engine 2.1.19 is embedded, including its license. The Sun, Moon and eight other bodies use apparent geocentric tropical longitudes of date. Positions are estimates rounded to arcminutes. Apparent motion is estimated from a one-hour difference. Close to a station the direction can be uncertain. The ten-object dashboard and its whole-sign categories are unchanged.</p>
+<p>For the ascendant, the program rotates the ecliptic into the local horizon, solves for zero geometric altitude and keeps the eastern crossing. No atmospheric refraction or terrain. Whole-sign houses count the rising sign as 1. This is one astrological convention. At absolute latitudes of 66° or more the edition omits the ascendant and houses by design. It also omits them if a one-minute shift either way changes the rising sign. Even a more distant boundary could matter with a rounded time or approximate place.</p>
+<p>Dates are Gregorian. Place presets are representative points from IANA zone.tab, version 2026c. Zone rules come from the browser’s Intl data and can differ by device or update. Coordinates do not establish the historical time zone. Confirm the zone, especially around regional boundary changes. Named zones are checked by converting possible UTC instants back to civil time. Gaps are rejected and repeated times need a choice. For a known time, a verified numeric offset bypasses regional rules. Unknown time uses the relevant local day, without assuming noon. A margin of 0.4° for the Moon and 0.11° for other bodies widens the list near a sign boundary. These are sampling allowances, not statistical guarantees.</p>
+<h3>Independent checks for this edition</h3>
+<p>Reference cases check the methods, not every date or birthplace. Values below use UTC unless labeled otherwise. No live ephemeris service or Swiss Ephemeris is used.</p>
+<ul>
+<li>Jean Meeus, <i>Astronomical Algorithms</i>, examples 25.a and 47.a. Sun, 1992-10-13 at 00:00, reference 199.90895°, result 199.90669°. Moon, 1992-04-12 at 00:00 terrestrial time, reference 133.162655° before nutation, apparent result 133.16655° using a 59-second time adjustment. Both differences are below 0.02°. The lunar definitions differ slightly.</li>
+<li>JPL, <i>Approximate Positions of the Planets</i>, Table 1. A separate Kepler solution using the J2000 elements checked the Sun and eight planets at 2000-01-01 12:00. Largest difference 0.1565° for Saturn, below the 0.3° test limit. This is a coarse check against a geometric model, not precise ephemeris validation.</li>
+<li>Rising sign checked with an independent mean sidereal time and mean obliquity formula using Meeus chapters 12, 13 and 22. All five differences were below 0.005°. The table shows geographic latitude and east-positive longitude.</li>
+</ul>
+<div class="refTable"><table><thead><tr><th>UTC</th><th>Coordinates</th><th>Reference</th><th>App</th></tr></thead><tbody>
+<tr><td>2000-01-01 12:00</td><td>0, 0</td><td>11.37788°</td><td>11.37387°</td></tr>
+<tr><td>2024-04-08 18:00</td><td>34.05, −118.24</td><td>95.67141°</td><td>95.67200°</td></tr>
+<tr><td>1988-10-15 03:30</td><td>−33.87, 151.21</td><td>324.47293°</td><td>324.47419°</td></tr>
+<tr><td>1992-04-12 00:00</td><td>64.15, −21.94</td><td>229.79165°</td><td>229.79361°</td></tr>
+<tr><td>2026-01-08 02:42</td><td>33.32, 44.36</td><td>266.34361°</td><td>266.34340°</td></tr>
+</tbody></table></div>
+<ul>
+<li>Time checks against Python zoneinfo with system IANA data. Los Angeles on 2024-03-10 at 02:30 had no matching instant. On 2024-11-03 at 01:30 the alternatives were 08:30 and 09:30 UTC. Local noon on March 20 was 20:00 UTC in 2006 and 19:00 UTC in 2007. Also checked Kathmandu’s quarter hour, Lord Howe’s half-hour repeat and Apia’s skipped 2011-12-30. Fixed +05:30 at noon was 06:30 UTC by arithmetic.</li>
+<li>Unknown time tests covered the 23- and 25-hour days in Los Angeles and a Moon sign change on 2026-01-20. Guard tests withheld rising and houses at 66°, 69.65°, −70° and both poles. All 144 combinations of rising sign and placement passed the whole-sign counting check.</li>
+<li>Wheel geometry checks covered 16 quarter turns across four orientations. At 0° Aries on the left, 0°, 90°, 180° and 270° point left, down, right and up. Across 1,000 synthetic sets of ten longitudes, including a cluster at the boundary of Pisces and Aries, badges stayed at least 17° apart. For 45,000 unique pairs the 5° filter matched a separate shortest-angle test. These checks cover the diagram and its filters. They do not verify the meaning of an aspect or establish agreement with a different chart provider.</li>
+<li>Aspect checks used eight known pairs including 359° and 1° (2° separation), 0° and 59.9° (sextile, orb 0.1°) and 358° and 178° (opposition). A 2° limit includes exactly 2° and excludes 2.001°. The event timeline separately finds exact crossings. Orb filters are a reading choice, not probabilities.</li>
+</ul>
+<p>No comprehensive external chart comparison was available. Birth-time accuracy, local historical records, rare transitions, other house systems and dates outside the sample are unverified. North Node examples are manual. The text is a reflection exercise, separate from the tested geometry.</p>
+</div>
+</details>
+</section>

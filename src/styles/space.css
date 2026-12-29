@@ -1,0 +1,74 @@
+#zod-guide #spaceMap{margin:0 0 14px;padding:0}
+#zod-guide #spaceMap[hidden],#zod-guide #spaceMap [hidden]{display:none!important}
+#zod-guide #spaceMap>summary{list-style:none;display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 20px;text-align:left;cursor:pointer}
+#spaceMap>summary::-webkit-details-marker{display:none}
+#spaceMap>summary svg{color:#a56c24;flex:none}
+#spaceMap .smTitle{font:1.5rem/1.2 var(--serif);letter-spacing:-.025em}
+#smSummary{font-size:.94rem;color:#495d76}
+#spaceMap .smToggle{margin-left:auto;flex:none;width:28px;height:28px;text-align:center;background:#edf2f7;border-radius:50%;font:1.4rem/27px Arial}
+.smToggle:before{content:'+'}
+#spaceMap[open] .smToggle:before{content:'−'}
+.smWrap{border-top:1px solid var(--line);padding:20px}
+.smTime,.smClock,.smSteps,.smSwitcher,.smActions,.smLegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.smTime{justify-content:space-between;margin:0 0 15px}
+.smLayout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:25px;align-items:start}
+.smLayout>*{min-width:0}
+.smSpace{background:radial-gradient(ellipse at 48% 42%,#203d59 0%,#10263f 43%,#0a192c 73%,#071625 100%);color:white;border-radius:17px;padding:16px 13px;min-width:0}
+#zod-guide .smSwitcher{justify-content:center;gap:5px}
+#zod-guide .smSwitcher button{padding:9px 15px;min-height:42px;border-radius:12px;color:#dfecf6;background:#172e47;border:1px solid #49647e;font-size:.96rem}
+#zod-guide .smSwitcher button[aria-pressed=true]{background:#ecf4fb;color:#112a44;border-color:#ecf4fb}
+#smArt{position:relative;container-type:inline-size;aspect-ratio:1;margin:auto;max-width:635px}
+#smArt svg{display:block;width:100%;height:auto}
+#zod-guide #smArt button,.smCore{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:9cqw;height:9cqw;padding:0;min-height:0;margin:0;color:white;overflow:visible;--size:7cqw;border-radius:50%;background:transparent}
+.smCore{top:50%;left:50%;--size:11.6cqw;width:12cqw;height:12cqw;pointer-events:none}
+#smArt .orb{box-shadow:0 0 0 .4cqw #0f233a,0 0 2cqw #122841;display:block}
+#smArt .smCore .orb{box-shadow:0 0 1.6cqw #a6d6f98a,0 0 6cqw #439ff265}
+#smArt .smGlow .orb{box-shadow:0 0 2cqw #ffca65c9,0 0 7cqw #ff93399e}
+#zod-guide #smArt button[aria-pressed=true] .orb,#zod-guide #smArt button:hover .orb{box-shadow:0 0 0 .39cqw var(--smColor),0 0 2.6cqw #8ac9ff63}
+#zod-guide #smArt button:focus-visible{outline:3px solid #fff}
+#zod-guide #smArt .smFull,#zod-guide #smArt .smAbbr,#smArt .smCore>span:last-child{position:absolute;top:91%;width:max-content;background:#0b1d33e8;padding:.34cqw .78cqw;line-height:1.22;font-size:2.55cqw;color:#edf6ff;border-radius:4px;font-weight:550}
+#smArt .smAbbr{display:none}
+#zod-guide #smArt button[aria-pressed=true]>span:last-child,#zod-guide #smArt button[aria-pressed=true] .smFull{color:var(--smColor)}
+#smArt .smCore>span:last-child{top:106%;font-size:2.8cqw}
+.smLegend{justify-content:center;gap:18px;font-weight:600;font-size:.96rem}
+.smLegend span:before,.smPosition b:before{content:'';background:var(--smColor);border-radius:4px;display:inline-block;height:5px;width:17px;margin:0 7px 3px 0}
+#zod-guide #smCaption{font-size:.91rem;line-height:1.5;color:#c6d8ea;margin:12px 6px 0;text-align:center}
+#zod-guide #spaceMap .smWrap label{display:flex;flex-direction:column;font-weight:600;color:#33485f;font-size:.9rem;line-height:1.4;gap:5px;min-width:0;margin:0}
+#zod-guide #spaceMap .smWrap select,#zod-guide #spaceMap .smWrap input{margin:0;min-width:0;width:100%;font-size:1rem;border:1px solid #c8d4e1;border-radius:10px;background-color:white;min-height:44px;color:#223b57;padding-left:10px}
+#zod-guide #spaceMap .smWrap input{padding-right:10px}
+#zod-guide .smSteps button,#zod-guide .smActions button{font-size:.95rem;font-weight:600;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid #bdcbda;color:#264564}
+#zod-guide .smSteps button:not(#smLive){width:44px;padding:0;font-size:1.3rem}
+#zod-guide .smSteps button:hover,#zod-guide .smActions button:hover{background:#edf2f8}
+#zod-guide .smActions #smFind{background:#243b54;color:white;border:1px solid #243b54}
+.smSteps{align-self:flex-end}
+#smHeading{margin:6px 0 15px}
+.smPairRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#smDetails{line-height:1.5}
+#smDetails p{margin:13px 0}
+#smDetails .smMeasure{padding:17px;background:#eef3f8;margin:16px 0;border-radius:12px;color:#20344c}
+#smDetails .smMeasure>strong{display:block;font:2.3rem/1.1 var(--serif);margin:4px 0 10px}
+#smDetails .smMeasure p{margin:6px 0}
+#smDetails .smPosition{display:flex;gap:4px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:5px 0;border-top:1px solid #ced9e5}
+#smDetails .smPosition b:before{outline:1px solid #243b547a}
+#smDetails .smFact{padding:13px;background:#f7f4ee;border-radius:13px}
+#smList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#smList>div{background:#f0f4f8;border-radius:10px;padding:11px 14px}
+@media(max-width:960px){.smLayout{grid-template-columns:minmax(0,1fr)}.smSpace{max-width:690px;width:100%;margin:auto}}
+@media(max-width:680px){
+ #zod-guide #spaceMap>summary{display:grid;grid-template-columns:30px 1fr 28px;gap:3px 9px;padding:12px}
+ #spaceMap>summary svg{grid-column:1;grid-row:1}
+ #spaceMap .smToggle{grid-column:3;grid-row:1}
+ #smSummary{grid-column:2/-1;line-height:1.4}
+ .smWrap{padding:13px}
+ .smSpace{padding:11px 3px}
+ .smClock{display:grid;grid-template-columns:1.16fr 1fr;width:100%;gap:6px}
+ .smSteps{gap:5px}
+ #zod-guide .smSteps button{padding:8px}
+ #zod-guide .smSwitcher button{font-size:.9rem;padding:7px 9px}
+}
+@container (max-width:445px){#smArt .smFull{display:none}#zod-guide #smArt .smAbbr{display:block;font-size:3.7cqw}#smArt .smCore>span:last-child{font-size:3.6cqw}}
+@media(max-width:370px){#zod-guide .smSwitcher button{font-size:.84rem;padding:7px 6px}.smClock,.smPairRow{grid-template-columns:minmax(0,1fr)}}
+
+#smDetails .smPhase{height:43px;width:43px;float:left;margin:2px 10px 6px 0}
+#smDetails .smFact{margin:12px 0 16px;display:flow-root}
+#smDetails .smFact p{margin:8px 0 0;clear:both}

@@ -1,0 +1,41 @@
+<details class="card" id="spaceMap" hidden>
+ <summary><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="16" ry="5.5" transform="rotate(-34 16 16)"/><circle cx="22" cy="6" r="2.2" fill="currentColor"/></svg>
+ <span class="smTitle">Space map</span><span id="smSummary"></span><span class="smToggle" aria-hidden="true"></span></summary>
+ <div class="smWrap">
+  <div class="smTime">
+   <div class="smClock"><label>Los Angeles date<input type="date" id="smDate" min="0001-01-01" max="9999-12-31" required></label><label>Local time<input type="time" id="smTime" required></label></div>
+   <div class="smSteps" role="group" aria-label="Move the selected time">
+    <button type="button" id="smPrev" aria-label="Step backward">←</button>
+    <label><span class="sr">Time step</span><select id="smStep"><option value="1">1 hour</option><option value="24" selected>1 day</option><option value="168">7 days</option><option value="720">30 days</option></select></label>
+    <button type="button" id="smNext" aria-label="Step forward">→</button>
+    <button type="button" id="smLive">Go live</button>
+   </div>
+  </div>
+  <div class="smLayout">
+   <div class="smSpace">
+    <div class="smSwitcher" role="group" aria-label="Diagram viewpoint">
+     <button type="button" id="smEarth" aria-pressed="true">From Earth</button>
+     <button type="button" id="smSun" aria-pressed="false">Around the Sun</button>
+    </div>
+    <div id="smArt" role="group" aria-label="Select an object on the diagram"></div>
+    <div class="smLegend" id="smLegend"></div>
+    <p id="smCaption"></p>
+   </div>
+   <div class="smRead">
+    <div class="kicker" id="smStamp"></div>
+    <h2 id="smHeading"></h2>
+    <div id="smPair"><div class="smPairRow"><label>First direction<select id="smA"></select></label><label>Second direction<select id="smB"></select></label></div></div>
+    <label id="smFocusLabel" hidden>Explore an orbit<select id="smFocus"></select></label>
+    <div id="smDetails" role="status" aria-atomic="true"></div>
+    <div class="smActions"><button type="button" id="smFind">Find windows for this pair ↓</button><button type="button" id="smSwitch"></button></div>
+    <details class="study" id="smPhysics"><summary>How do these objects affect each other?</summary>
+     <p>Objects with mass pull on each other through gravity. The Sun’s gravity keeps the planets in orbit. Earth and the Moon both move around their shared center of mass. Differences in the Moon’s pull across Earth help create tides.</p>
+     <p>The Sun also contributes to tides. Near new and full Moon, the Sun’s and Moon’s tidal effects tend to reinforce each other. Near the quarter phases they partly offset each other. Local coastlines and water depth matter too. This display cannot predict a local tide.</p>
+     <p>Sunlight lights up the Moon. As the Moon moves, we see different portions of its bright half. Other planets also tug on each other, gradually altering their paths. A line connecting directions here represents geometry. It doesn’t measure a force on a person.</p>
+    </details>
+    <details class="study"><summary>How is the drawing made?</summary><p id="smMethod"></p><p>The projection looks down on the plane of Earth’s orbit from the north. The start of Aries points right. Angles increase counterclockwise. This view omits height above that plane and local horizon visibility. The planet images are labels and do not show current sizes, orientations or phases. The star background is decorative. Time steps are elapsed hours, so a 24-hour step may land at a different clock hour across daylight saving.</p></details>
+   </div>
+  </div>
+  <details class="study"><summary>All positions in words</summary><div id="smList"></div></details>
+ </div>
+</details>

@@ -1,0 +1,55 @@
+<details id="connections" class="card" hidden>
+ <summary>
+  <span class="cnIcon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="16" r="9"/><circle cx="21" cy="16" r="9"/><circle cx="16" cy="8.5" r="2.3" fill="currentColor"/><circle cx="16" cy="23.5" r="2.3" fill="currentColor"/></svg></span>
+  <span class="cnTitle">Connections</span><span id="cnTeaser"></span><span class="cnExpand" aria-hidden="true"></span>
+ </summary>
+ <div class="cnBody">
+  <div class="cnHeading"><div class="kicker">At the selected time · Los Angeles</div><span id="cnMoment" class="caption"></span></div>
+  <div class="awShort"><p>A <b>natal position</b> marks where a planet was at birth. Keep that point fixed. A <b>transit</b> shows where a planet is at the selected time. Move the date to see it change.</p><button id="awJump" type="button">Upcoming aspect windows ↓</button></div>
+  <div class="cnGrid">
+   <div>
+    <div class="cnFields">
+     <label>Transit to explore<select id="cnBody"></select></label>
+     <label>Orb limit<select id="cnLimit" aria-describedby="cnOrbHelp"><option value="1">1°</option><option value="3" selected>3°</option><option value="5">5°</option></select></label>
+    </div>
+    <div id="cnTransit"></div>
+    <p id="awMove"></p>
+    <details class="study" id="awPlanets"><summary>What does each planet represent?</summary>
+     <p>Astrologers use these objects as symbols. The Sun is a star, the Moon is Earth’s natural satellite and Pluto is a dwarf planet. Select any object to see its current role in this reading.</p>
+     <div id="awGuideList" role="group" aria-label="Choose a transit by its symbolic role"></div>
+    </details>
+    <div id="awExample" class="readingNote"></div>
+
+    <div class="cnCompare">
+     <h3>Compare with a birth Sun</h3>
+     <p class="caption">Optional. Use your birth Sun or someone else’s. A sign gives a range. Timing a personal aspect requires the degree.</p>
+     <div class="cnFields cnPerson">
+      <label>Birth Sun sign<select id="cnSign" autocomplete="off"></select></label>
+      <label>Degree in sign<input id="cnDegree" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="22" placeholder="Unknown" aria-describedby="cnHint cnInputError" disabled></label>
+     </div>
+     <p id="cnHint" class="caption">Leave blank if unknown. Use 0° to 29°59′. The same degree can be written as 17.5 or 17°30′. Changing the sign clears the degree.</p>
+     <p id="cnInputError" class="warn" role="alert" hidden></p>
+     <div class="cnActions"><button type="button" id="cnLibra">Try Libra · sign only</button><button type="button" id="cnClear">Clear person</button></div>
+     <div id="cnReading" tabindex="-1" role="status" aria-atomic="true"></div>
+     <button type="button" id="awPersonal">Find windows for this Sun ↓</button>
+     <details id="cnMath" class="study" hidden><summary>How was this calculated?</summary><div id="cnSteps"></div></details>
+    </div>
+  <div class="readingNote cnExample">
+   <div class="kicker">Everyday example · Symbolic reflection</div>
+   <h3>What if you ran into someone after years apart?</h3>
+   <p id="cnStory"></p><p id="cnPrompt"></p>
+   <p class="caption">A transit cannot predict whom you’ll meet, make one sign more likely to appear or establish compatibility.</p>
+  </div>
+   </div>
+   <div class="cnMap">
+    <h3>Which parts of the zodiac line up?</h3>
+    <p id="cnOrbHelp">An <b>aspect</b> is an angle around the zodiac. The <b>orb</b> is how far the angle is from its target. Each range shows where a birth Sun would have to fall for that angle to be within the limit.</p>
+    <p class="caption" id="cnMapNote"></p>
+    <div id="cnRanges" role="group" aria-label="Choose a Sun sign by its possible angle range"></div>
+    <p class="caption">Each sign starts at 0°. At 30° the next sign begins at 0°. Endpoints are rounded for display. A range that crosses a boundary appears in both signs.</p>
+   </div>
+  </div>
+
+  <section id="cnFinder" class="awFinder" aria-label="Upcoming windows for sky positions or an entered birth Sun"></section>
+ </div>
+</details>

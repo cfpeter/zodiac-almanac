@@ -1,0 +1,16 @@
+{
+  "name": "zodiac-almanac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Zodiac Almanac and opportunity planner with a static HTML build",
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "dev": "node scripts/preview.mjs --dev",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test",
+    "release": "npm test && npm run build && node scripts/release.mjs"
+  }
+}

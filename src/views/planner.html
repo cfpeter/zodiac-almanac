@@ -1,0 +1,36 @@
+<section id="planner" hidden aria-label="Opportunity planner">
+ <div class="plSetup">
+  <label>What do you want to do?<select id="plGoal"></select></label>
+  <label>Look ahead<select id="plRange"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="custom">Choose end date</option></select></label>
+  <label id="plEndField" hidden>Through<input type="date" id="plEnd" min="1800-01-01" max="2200-12-31"></label>
+  <button class="plBtn" id="plChart">Use a birth chart</button>
+  <button class="plBtn" id="plPrint">Print week</button>
+ </div>
+ <div id="plReport"></div>
+ <p class="plIntro" id="plIntro"></p>
+ <div id="plAlert" role="alert" class="warn" hidden></div>
+ <div id="plResults">
+  <div class="plSummary" id="plSummary"></div>
+  <section class="card plBoard">
+   <div class="plBar"><div><div id="plTopic" class="kicker"></div><h2 id="plPeriod"></h2></div><div class="plPager"><button class="plBtn" id="plBack" aria-label="Previous seven days">←</button><span id="plWeek" aria-live="polite"></span><button class="plBtn" id="plNext" aria-label="Next seven days">→</button></div></div>
+   <div id="plStrip" role="group" aria-label="Choose a week in the selected date range"></div>
+   <div class="plAxis"><small id="plFirst"></small><small id="plLast"></small></div>
+   <div id="plTable"></div>
+   <div class="plKey"><span class="p0">✓ Try it</span><span class="p1">● Prepare</span><span class="p2">Ⅱ Review first</span><small>Choose any square to see why.</small></div>
+  </section>
+  <div id="plDay" role="region" aria-labelledby="plDayHeading"></div>
+  <p id="plSpeak" class="sr" aria-live="polite" aria-atomic="true"></p>
+  <details class="card study plMethod"><summary>How are the dates chosen?</summary>
+   <p>We calculate where the planets appear from Earth using Astronomy Engine. Each day is sampled at the Los Angeles time above. The readings are an original astrology exercise. The dashboard describes each planet separately. This planner combines several of them for one activity, so a day marked Try it for outreach could say Review first for a pitch. No evidence shows these labels predict success, financial returns or who you’ll meet.</p>
+   <h3>Three placements and one sky angle</h3>
+   <p>Each activity has three planets. Each gets one vote. In Sun sign mode we count the shorter distance between signs, the same way as on the dashboard. A transit is a planet’s position at the selected time.</p>
+   <ul><li>A planet in the same sign (Focus) or two or four signs away (Ease) counts as support.</li><li>Three or six signs apart (Tension) count as caution.</li><li>One or five signs apart are neutral. A sign alone covers 30°, so we can’t infer the exact angle to a person’s Sun.</li></ul>
+   <p>If you choose a calculated birth chart, each of the three transits first checks all ten birth positions. A natal position stays at its birth degree. The closest major angle within 3° replaces the sign vote for that transit. If no contact qualifies, its sign vote stays. We identify the source on every row.</p>
+   <p>There’s one more check between the three moving planets. Only the closest major angle within 3° gets a vote. The same rule applies to an angle with a birth position. A sextile (60°) or trine (120°) adds support. A square (90°) or opposition (180°) adds caution. A conjunction (0°) highlights the pair without adding a vote. The distance from the target angle is the orb. These are angles along the zodiac. The planets don’t collide.</p>
+   <h3>How to read the chart</h3>
+   <p><b>Try it</b> needs at least two supporting votes and more support than caution. <b>Review first</b> means caution outnumbers support. Everything else is <b>Prepare</b>. The three cards show the longest consecutive stretch for each label. Ties go to the earliest stretch. Day counts cover the full chosen period. These are suggestions for a small next step.</p>
+   <p>The planner covers 1800–2200 and up to 92 dates per search. On future dates a skipped clock hour moves forward one hour. If an hour repeats, we use the earlier occurrence. On the first date we use your selected instant. Near a sign boundary or an orb limit, a different time can change a reading.</p>
+   <div id="plIndex"></div>
+  </details>
+ </div>
+</section>

@@ -1,0 +1,575 @@
+:root{color-scheme:light;--ink:#202c42;--dim:#5e697b;--line:#e4e4e1;--panel:#f3f4f4;--paper:white;--fl:#24765f;--pr:#a74433;--fc:#715195;--qt:#56677c;--gold:#805929;--serif:Georgia,"Times New Roman",serif;--t0:#479777;--t1:#e08068;--t2:#9a81cb;--t3:#a4b4c8}
+html,body{margin:0;background:#f7f7f4;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#zod-guide{color-scheme:light;padding:0;font-size:1rem;line-height:1.5}
+#zod-guide .atlas{max-width:1180px;background:transparent;border:0;padding:0;border-radius:0;font-size:1rem;--paper:white;--panel:#f5f6f7;--line:#e4e5e7;--dim:#5e697b;--ink:#202c42}
+.wrap{width:calc(100% - 84px);max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(2.35rem,3.6vw,3rem)}
+h2{font-size:1.65rem}
+#zod-guide button,#zod-guide select,input{font-family:inherit}
+#zod-guide button{transition:background-color .12s,color .12s}
+#zod-guide button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ac843e;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,nav,.mast,.controls,.datebox,.hrow,.signbox,#zod-guide #learn,#zod-guide #home,footer{display:flex;align-items:center}
+.top,.hrow,.mast,footer{justify-content:space-between;gap:12px}
+.top{height:82px}
+#zod-guide #home{font:1.55rem var(--serif);letter-spacing:-.75px;gap:10px;padding:0;white-space:nowrap}
+#home svg{color:#ad7933}
+nav{gap:26px;height:100%}
+#zod-guide nav button{font-weight:500;font-size:.94rem;color:var(--dim);height:100%;border-bottom:3px solid transparent;padding:4px 2px 0;white-space:nowrap}
+#zod-guide nav button[aria-pressed=true]{color:var(--ink);border-color:#b1884d;font-weight:600}
+#zod-guide nav button:hover,#zod-guide #learn:hover{color:#976925}
+#zod-guide #learn{font-size:.9rem;gap:7px;padding:0}
+#learn span:first-child{display:grid;place-items:center;width:18px;height:18px;font-size:.8rem;border:1.5px solid;border-radius:50%}
+.mast{padding:33px 0 28px;align-items:center}
+.dateline,.thead,.legendhead{font-size:.79rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.dateline{color:var(--dim);margin-bottom:7px;letter-spacing:.115em}
+#za-clock{align-self:flex-end}
+#zod-guide .status{font-size:.82rem;margin:6px 0 0;justify-content:flex-end}
+.controls{gap:10px;flex-wrap:wrap}
+.signbox,.datebox,#zod-guide .controls #za-live,#zod-guide .card select{height:45px;border:1px solid #d9dce0;border-radius:11px;background:white}
+.signbox{gap:2px;padding-left:11px;position:relative}
+#symbol{display:flex;color:#a67432}
+.glyph{height:24px;width:24px;flex-shrink:0}
+#zod-guide select,#zod-guide .card select,#zod-guide .picker select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23384660' stroke-width='1.8' d='m4 7 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+#zod-guide #dashSign{font-size:1rem;font-weight:500;width:135px}
+#zod-guide .card select{padding-left:12px;font-size:.91rem;height:40px;min-height:40px}
+#zod-guide .picker select{font-size:1rem;height:46px}
+.datebox{padding:0 12px;gap:10px}
+.datebox input{border:0;color:var(--ink);font-size:.95rem;background:none;min-width:0;padding:0;cursor:pointer;height:40px}
+.datebox input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
+.datebox #za-date{width:138px}
+.datebox #za-time{width:110px}
+#zod-guide .controls #za-live{padding:0 16px;font-weight:600;font-size:.92rem;color:white;background:#24334a;border-color:#24334a}
+#zod-guide .controls #za-live[aria-pressed=true]{background:#e9f5ef;color:#23634f;border-color:#bddbce}
+.charts{display:grid;gap:20px;grid-template-columns:1fr 1.11fr}
+.card{background:white;border-radius:19px;border:1px solid var(--line);box-shadow:0 2px 5px #25324404;min-width:0;padding:24px 26px}
+.mixcard{background:radial-gradient(ellipse at 22% 70%,#30445c,#19283e 73%);color:#fff;border:0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column}
+.mixcard:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 14% 54%,transparent 50%,#a4bfd720 50.12%,transparent 50.4%),radial-gradient(ellipse at 14% 54%,transparent 57%,#a4bfd71c 57.12%,transparent 57.4%),radial-gradient(circle,#d4e2ff55 .8px,transparent 1px) 0 0/87px 79px,radial-gradient(circle,#d4e2ff44 .7px,transparent 1px) 12px 1px/131px 71px}
+#zod-guide #allTones{font-size:.83rem;padding:0 11px;min-height:34px;border:1px solid #ffffff44;border-radius:20px;color:#f1f5fa}
+#zod-guide #allTones:hover,#zod-guide #keys button:hover,#zod-guide #keys button[aria-pressed=true]{background:#ffffff17}
+.mixgrid{display:grid;grid-template-columns:44% 1fr;gap:4%;align-items:center;margin:17px 0;flex:1}
+#donut{position:relative;width:100%;max-width:212px;margin:auto}
+#donut>svg{display:block;width:100%;overflow:visible}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.center .glyph{color:#edcf91;width:28%;height:auto}
+.center strong{font:1.42rem var(--serif);margin-top:5px}
+.mixcard .t0{--tone:#68c5a1}.mixcard .t1{--tone:#f3947d}.mixcard .t2{--tone:#bea3ef}.mixcard .t3{--tone:#b7c9e0}
+.t0{--tone:var(--t0);--fg:#176c50;--bg:#e4f4eb}
+.t1{--tone:var(--t1);--fg:#a4412d;--bg:#fcebe6}
+.t2{--tone:var(--t2);--fg:#694893;--bg:#f1eafa}
+.t3{--tone:var(--t3);--fg:#455b74;--bg:#edf1f6}
+.legendhead,#zod-guide #keys button{display:grid;grid-template-columns:minmax(0,1fr) 24% 28%;align-items:center;text-align:right;width:100%;padding:0 6px;gap:2px}
+.legendhead{font-size:.73rem;letter-spacing:.045em;color:#c1cddf;padding-bottom:4px}
+.legendhead span:first-child,#keys button span:first-child{text-align:left}
+#zod-guide #keys button{font-size:1rem;font-variant-numeric:tabular-nums;border-radius:7px;min-height:41px}
+#keys button b{font-weight:600;font-size:1.09rem}
+#keys button span:nth-child(2){color:#d8e2ef}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone);margin-right:8px;flex-shrink:0}
+.compare{font-size:.88rem;color:#d7e1ee;border-top:1px solid #ffffff24;padding-top:15px}
+.graphcard{display:flex;flex-direction:column}
+.range{display:flex;background:#f0f1f3;border-radius:10px;padding:3px}
+#zod-guide .range button{padding:0 13px;min-height:31px;border-radius:8px;font-size:.86rem;font-weight:500;color:var(--dim)}
+#zod-guide .range button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #16284123;color:var(--ink);font-weight:600}
+.caption,.note{font-size:.9rem;color:var(--dim);margin-top:6px}
+#bars{position:relative;min-height:175px;flex:1;margin:22px 0 12px;display:flex;padding-left:46px}
+.gridlines{position:absolute;inset:0 0 30px 0;pointer-events:none}
+.gridlines div{position:absolute;left:0;right:0}
+.gridlines span{position:absolute;transform:translateY(-50%);font-size:.78rem;color:#697588}
+.gridlines div:after{content:"";position:absolute;left:46px;right:0;border-top:1px dashed #e2e4e9}
+#zod-guide #bars button{flex:1;position:relative;padding:0;border-radius:5px;min-width:0}
+#zod-guide #bars button:hover,#zod-guide #bars button.inspected{background:#2034520a}
+.bar{position:absolute;inset:0 16% 30px;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:6px;max-width:42px;margin:auto}
+.bar i{background:var(--tone);display:block;box-shadow:inset 0 1.5px 0 #ffffffc0}
+.xlabel{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.8rem;white-space:nowrap;color:var(--dim)}
+.inspected .xlabel{color:#172e4d;font-weight:600}
+#bars[data-size="30"] .bar{border-radius:3px;left:9%;right:9%}
+#scrub{border-top:1px solid var(--line);padding-top:14px;display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap;font-size:.85rem;font-variant-numeric:tabular-nums}
+#scrub span{white-space:nowrap}
+#scrub .dot{margin-right:5px;width:8px;height:8px}
+.topiccard{margin-top:20px;padding:0;overflow:hidden}
+.topiccard .hrow,.allcard .hrow{padding:21px 26px 16px}
+.columns{display:grid;grid-template-columns:1.22fr 1fr .85fr 1fr 1.05fr 18px;text-align:left;align-items:center;gap:16px;padding:0 26px}
+.thead{font-weight:500;font-size:.76rem;letter-spacing:.065em;background:#f7f8f9;min-height:40px;color:#626f81;border-block:1px solid #eceef0}
+#zod-guide .topic{font-size:1rem;width:100%;padding-block:14px;min-height:79px;border-bottom:1px solid #eceef0}
+#zod-guide .topic:hover,#zod-guide .topic[aria-expanded=true],#zod-guide .signrow:hover{background:#f7f8fa}
+.planet,.signname{display:flex;align-items:center;gap:12px}
+.planet img{width:48px;height:48px;object-fit:contain}
+.planet b,.signname b{font-weight:600}
+.planet small,.placement small{display:block;color:var(--dim);font-size:.87rem}
+.pill{border-radius:20px;background:var(--bg);color:var(--fg);font-size:.87rem;font-weight:500;padding:5px 10px;width:max-content;display:inline-flex;align-items:center;gap:6px}
+.pill b{font-size:1.05rem;line-height:1}
+.change{font-size:.9rem;color:var(--dim)}
+.strip{display:flex;gap:3px;height:17px;border-radius:4px;overflow:hidden}
+.strip i{flex:1;background:var(--tone)}
+.strip.long{gap:1px}
+.strip.medium{gap:2px}
+.chev{width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);justify-self:center}
+[aria-expanded=true] .chev{transform:rotate(225deg)}
+.note{padding:16px 26px;margin:0;font-size:.86rem}
+.detail{padding:24px 26px;display:grid;grid-template-columns:1fr 1.1fr;gap:10px 36px;border-bottom:1px solid var(--line);background:#fbfbf9}
+.detail h3{font:1.38rem var(--serif);margin-bottom:12px}
+.detail p{margin:5px 0 10px}
+.detail .break{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;font-size:.9rem;min-height:34px}
+.break .track{height:8px;border-radius:4px;background:#e6e9ee;overflow:hidden}
+.track i{display:block;background:var(--tone);height:100%}
+#zod-guide .openforecast{background:var(--ink);color:white;border-radius:9px;padding:0 16px;margin-top:7px;font-size:.9rem}
+.allcard{padding:0;overflow:hidden}
+.allcard .caption{margin:0 26px 16px}
+#zod-guide .signrow{display:grid;grid-template-columns:1.05fr 1.3fr repeat(4,.72fr);gap:18px;text-align:left;align-items:center;width:100%;border-top:1px solid var(--line);padding:17px 26px}
+.signname svg{color:#a57230}
+.signrow .strip{height:20px;gap:2px}
+.signrow small{display:block;font-size:.82rem;color:var(--dim)}
+#zod-guide .legacy{padding:32px max(24px,8%);font-size:1rem}
+#zod-guide .legacy .mainz{gap:36px}
+#zod-guide .legacy .copy{gap:15px}
+#zod-guide .legacy .sub,#zod-guide .legacy .lbl,#zod-guide .legacy .helper,#zod-guide .legacy .key button,#zod-guide .legacy .elist button,#zod-guide .legacy label,#zod-guide .legacy .positions button{font-size:.94rem}
+#zod-guide .legacy .positions small{font-size:.85rem}
+#zod-guide .legacy .key{gap:0 10px}
+#zod-guide .legacy .kicker{font-size:.78rem}
+#zod-guide #za-calendar{margin-top:20px;padding:4px 26px}
+#zod-guide summary{font-size:1rem}
+#zod-guide .eventrow{font-size:1rem}
+footer{font-size:.86rem;color:var(--dim);padding:15px 0 32px;flex-wrap:wrap}
+#zod-guide footer button{text-decoration:underline;text-underline-offset:3px}
+#help{width:min(92%,580px);color:var(--ink);padding:26px;border-radius:18px;border:none;max-height:86vh}
+#help::backdrop{background:#0f1e37a3}
+#help h3{margin:18px 0 5px;font-size:1rem}
+#help p{color:#465265;margin-bottom:10px}
+#zod-guide #closeHelp{font-size:1.8rem;width:44px}
+#rules div{margin-top:7px}
+@media(max-width:1080px){
+ .wrap{width:calc(100% - 44px)}nav{gap:16px}.card:not(.topiccard,.allcard){padding:20px}.mixgrid{grid-template-columns:41% 1fr;gap:3%}.charts{grid-template-columns:1fr 1.08fr;gap:14px}
+ .columns{padding-inline:17px;gap:10px}.mast{padding:24px 0}.legendhead{font-size:.69rem}#zod-guide #keys button{font-size:.9rem}.topiccard .hrow{padding:16px 17px}
+ #zod-guide #learn span+span{display:none}#zod-guide #learn{width:40px;justify-content:center}
+}
+@media(max-width:930px){
+ .charts{grid-template-columns:1fr}.mixgrid{grid-template-columns:42% 1fr;gap:6%}.mixcard #donut{max-width:188px}.graphcard{min-height:340px}
+ .mast{align-items:flex-start;flex-direction:column}#za-clock{align-self:stretch}.controls{justify-content:flex-start}#zod-guide .status{justify-content:flex-start}
+ #zod-guide .topic,.columns{font-size:.91rem}.thead.columns{font-size:.7rem}.columns{grid-template-columns:1.15fr .95fr .8fr 1fr 1fr 12px}.planet{gap:5px}.planet img{width:37px;height:37px}
+ #zod-guide .signrow{grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}.signname{grid-column:1/3}.signrow .strip{grid-column:3/5}
+}
+@media(max-width:810px){
+ .top{height:auto;flex-wrap:wrap;gap:0;padding-top:9px}nav{width:100%;height:49px;order:3;justify-content:space-between;gap:0}#zod-guide nav button{font-size:.87rem}#zod-guide #home{font-size:1.4rem}
+ .wrap{width:calc(100% - 32px)}.columns{grid-template-columns:1.35fr 1fr 1fr 12px}.columns .change,.columns .strip{grid-row:2}.columns .change{grid-column:1/2;font-size:.8rem}.columns .strip{grid-column:2/4;height:11px}.columns .chev{grid-row:1;grid-column:4}
+ .thead.columns{display:none}.topiccard .hrow{border-bottom:1px solid var(--line)}.detail{grid-template-columns:1fr;padding:18px}.legacy .picker{flex-wrap:wrap}
+ #zod-guide .legacy{padding:18px}#zod-guide .legacy .mainz{gap:16px}
+}
+@media(max-width:600px){
+ .mast{padding:19px 0;gap:14px}.controls{display:grid;grid-template-columns:1fr auto;gap:8px}.datebox{grid-row:2;grid-column:1/-1;justify-content:space-between}.signbox #dashSign{flex:1}#zod-guide .status{margin-top:4px;font-size:.78rem}
+ .wrap{width:calc(100% - 24px)}.top,.mast{padding-inline:3px}h1{font-size:2rem}h2{font-size:1.38rem}.mixgrid{gap:10px;grid-template-columns:40% 1fr;margin-block:11px}
+ .card:not(.topiccard,.allcard){padding:17px 15px}#zod-guide .range button{padding:0 9px;min-height:36px}.range{padding:2px}.legendhead{font-size:.69rem;letter-spacing:0}.compare{font-size:.83rem;padding-top:11px}
+ #zod-guide #keys button,.legendhead{padding-inline:1px;grid-template-columns:1fr 20% 27%}#keys button b{font-size:.95rem}.center strong{font-size:1rem}.dot{margin-right:5px;width:8px;height:8px}#scrub{font-size:.8rem;gap:6px 10px}
+ #scrub strong{width:100%}.graphcard{min-height:317px}#bars{min-height:146px;padding-left:36px}.gridlines div:after{left:36px}.gridlines span,.xlabel{font-size:.75rem}.bar{border-radius:4px}
+ .topiccard{margin-top:14px}.columns{grid-template-columns:1fr auto 15px;gap:5px 10px;padding-inline:14px}.columns .placement{grid-column:1;grid-row:2;font-size:.83rem;color:var(--dim)}.placement small{display:inline;margin-left:4px}.columns .pill{grid-row:1;grid-column:2;justify-self:end}.columns .chev{grid-column:3}.columns .change{grid-row:2;grid-column:2;text-align:right}.columns .strip{grid-row:3;grid-column:1/4;margin-top:6px}
+ #zod-guide .topic{padding-block:12px}.planet img{width:40px;height:40px}.planet{gap:10px}.topiccard .hrow,.allcard .hrow{padding:15px 13px;flex-wrap:wrap;gap:6px}
+ #zod-guide .card select{font-size:.85rem;padding-left:9px}.note{padding:14px}.allcard .caption{margin-left:15px}.detail .break{gap:7px}.detail{padding:15px}
+ #zod-guide .signrow{padding:14px;gap:10px 6px;font-size:.9rem}.signname{gap:4px}.signrow small{font-size:.76rem}
+ #zod-guide .legacy{padding:14px}#zod-guide .legacy .key{gap:1px}#zod-guide .legacy .key button{font-size:.81rem}
+ #zod-guide #za-calendar{margin-top:14px;padding:2px 15px}#zod-guide .eventrow{font-size:.9rem}
+ footer{display:block;font-size:.83rem}#zod-guide footer button{padding:0;display:block}
+}
+@media(max-width:405px){
+ #zod-guide nav button{font-size:.78rem}#zod-guide .range button{padding:0 7px}.hrow{gap:6px}
+ .mixgrid{grid-template-columns:35% 1fr;gap:8px}.center strong{font-size:.87rem}.compare{font-size:.8rem}.topiccard h2{font-size:1.22rem}.datebox{padding:0 7px;gap:4px}
+ #zod-guide .legacy .key button{font-size:.77rem}#zod-guide .legacy .key{gap:0}
+}
+@media(max-width:360px){#zod-guide nav button{font-size:.75rem}.wrap{width:calc(100% - 16px)}.card:not(.topiccard,.allcard){padding:14px 10px}.center strong{display:none}.mixgrid{grid-template-columns:31% 1fr}.legendhead{font-size:.64rem}#zod-guide .range button{padding:0 6px}.signrow .dot{display:none}}
+.detail .break{grid-template-columns:62px 1fr 46px 46px 76px;gap:9px;font-variant-numeric:tabular-nums}
+.break .delta,.break b{text-align:right}.break .delta{font-size:.82rem;color:var(--dim)}
+@media(max-width:475px){.detail .break{grid-template-columns:51px 1fr 38px 40px 65px;gap:5px;font-size:.81rem}.break .delta{font-size:.76rem}}
+@media(max-width:380px){.controls .datebox{padding:0 6px}.datebox #za-date{width:129px}.datebox #za-time{width:105px}}
+nav{gap:clamp(9px,1.25vw,20px)}
+#zod-guide nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:.86rem}
+.icon{width:20px;height:20px;display:block;flex:none}
+#zod-guide nav button[aria-pressed=true] .icon{color:#996421}
+#zod-guide .controls #za-live[aria-pressed=true]{background:#273b55;color:white;border-color:#273b55}
+#universe{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:white;margin-bottom:20px}
+#orbits,.portraitHead{color:white;background:radial-gradient(1px 1px at 40% 70%,#fffc,transparent) 0 0/93px 71px,radial-gradient(1px 1px at 14% 30%,#fff8,transparent) 0 0/59px 48px,linear-gradient(115deg,#1e344d,#101b2d 55%,#243750)}
+#orbits{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));padding:10px;gap:3px}
+#zod-guide #orbits button{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 0;gap:6px;border-radius:10px;font-size:.85rem}
+#zod-guide #orbits button:hover,#zod-guide #orbits .selectedOrb{background:#ffffff17}
+#zod-guide #orbits button:first-child{border-right:1px solid #ffffff42;border-radius:10px 0 0 10px;color:#f5d598}
+.orb{display:inline-block;width:var(--size,42px);aspect-ratio:1;border-radius:50%;flex:none;background-repeat:no-repeat;background-color:#091121}
+.o6{transform:rotate(-18deg)}
+#orbits .orb,#portrait .orb{mix-blend-mode:screen;--size:clamp(39px,4.4vw,56px);background-color:transparent}
+#meaningButtons{display:grid;grid-template-columns:repeat(4,1fr);padding:5px 0}
+#zod-guide #meaningButtons button{display:flex;align-items:center;justify-content:center;text-align:left;gap:12px;padding:5px 0;font-size:.95rem}
+#meaningButtons b,#meaningButtons small,.evDetails small,#moments small,.window small,.evRow small{display:block}
+#meaningButtons small,.evDetails small,#moments small,.window small,.evRow small,.idea small,.practice small{font-size:.82rem;font-weight:400;color:var(--dim)}
+#zod-guide #meaningButtons button+button{border-left:1px solid var(--line)}
+#zod-guide #meaningButtons button:hover,#zod-guide #meaningButtons button[aria-expanded=true]{background:var(--bg)}
+#meaningButtons b{color:var(--fg)}
+#meaning{padding:14px 22px;border-top:1px solid var(--line);font-size:.92rem}
+.seal{display:inline-grid;place-items:center;vertical-align:middle;width:17px;height:17px;color:white;background:var(--fg);border-radius:50%;margin-right:6px;flex:none}
+.seal .icon{width:75%;height:75%;stroke-width:2.45}
+#meaningButtons .seal{width:30px;height:30px;margin:0}
+.pill .seal{margin:0}
+.mixcard .seal{background:var(--tone);color:#122338}
+#planetPeek{padding:0;width:min(400px,92%);border:0;border-radius:20px;color:var(--ink)}
+#planetPeek::backdrop{background:#0f1e37aa}
+.portraitHead{position:relative;text-align:center;padding:25px}
+#portrait .orb{--size:126px}
+#place{color:#d2deeb;margin-top:5px}
+#zod-guide #closePeek{position:absolute;top:8px;right:8px;font-size:1.65rem;width:44px}
+.peekBody{padding:16px 24px 24px}
+.peekBody .hrow,.peekBody p{margin:12px 0}
+.pairPics,.evPics,.evDetails,.eventControls,.evRow>span:first-child{display:flex;gap:10px;align-items:center}
+.pairPics{font-weight:600;color:var(--ink)}
+#zod-guide .legacy .positions .pos{grid-template-columns:auto 1fr auto;column-gap:10px;color:var(--ink)}
+#zod-guide .positions .pos .orb{grid-row:1/3}
+#zod-guide .positions .pos>span:nth-child(2){text-align:left}
+#zod-guide .positions .pos small{grid-column:2/-1;font-size:.84rem}
+#zod-guide .pos .pill,.legacy .elist .pill{font-size:.8rem;padding:3px 7px}
+#zod-guide .legacy .elist button .pill{color:var(--fg);white-space:nowrap}
+#zod-guide .legacy .elist button .seal{display:inline-grid}
+#zod-guide .signrow .orb{--size:36px}
+#ideas p,#eventsView p,#jungView p{margin-top:10px}
+#ideas .hrow,#eventsView .hrow{flex-wrap:wrap}
+.ideaGrid,.junggrid,.eventLayout{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.idea{display:flex;flex-direction:column;gap:11px;align-items:flex-start}
+.idea .hrow{width:100%}
+#ideas .idea p{font-size:.95rem;margin:0 0 7px}
+.idea h2{font-size:1.52rem}
+#zod-guide .idea button{margin-top:auto}
+#moreIdeas{margin:15px 0}
+#zod-guide summary{cursor:pointer;font-weight:600}
+#zod-guide #moreIdeas summary{padding:10px 4px}
+#zod-guide .window,#zod-guide [data-ev],#zod-guide .evRow,.evRow{display:grid;align-items:center;text-align:left;gap:12px;width:100%;grid-template-columns:auto 190px 1fr auto;border-top:1px solid var(--line);padding:14px 5px}
+#windows,#moments,.practice .picker,.compareGrid{margin-top:18px}
+#zod-guide .window:hover,#zod-guide [data-ev]:hover,#zod-guide button.evRow:hover{background:#f5f6f8}
+.junggrid{grid-template-columns:1fr 1.2fr}
+.history h2,#eventRead h2{margin-top:6px}
+.history blockquote{margin:22px 0;border-left:3px solid #b1884d;padding:2px 0 2px 18px;font:1.55rem/1.3 var(--serif)}
+.history cite{display:block;font:normal .85rem/1.4 Arial,sans-serif;margin-top:12px;color:var(--dim)}
+.history details,.sources,#eventCompare{margin-top:18px}
+#jungView a,#help a{color:#295788;text-underline-offset:3px}
+.sources li{margin:8px 0}
+.sources ol{padding-left:22px}
+#reflection,.callout{padding:16px;border-radius:14px;background:#f3f5f8;margin:15px 0}
+#notes{width:100%;font:inherit;padding:10px;border:1px solid #c7ced6;border-radius:9px;margin-top:6px;resize:vertical}
+#zod-guide #clearNotes{color:#365979;text-decoration:underline}
+.notesLabel{font-weight:600}
+.eventLayout{grid-template-columns:1fr 1.35fr;align-items:start}
+.eventControls{margin-top:14px;flex-wrap:wrap}
+#zod-guide .eventControls button{width:44px;border:1px solid #d6dbe2;border-radius:10px;font-size:1.4rem}
+.eventControls label{display:flex;align-items:center;gap:6px;margin-left:auto}
+#lunar{width:18px;height:18px;accent-color:#213449}
+#zod-guide [data-ev]{grid-template-columns:auto 1fr auto;font-size:.96rem;padding:14px 8px}
+.evPics{gap:0;--size:35px}
+.evPics .orb+.orb{margin-left:-9px;box-shadow:0 0 0 2px white}
+#zod-guide [data-ev][aria-pressed=true],#zod-guide .evRow[aria-pressed=true]{background:#f8f3e9;box-shadow:inset 3px 0 #b1884d}
+.evDetails{margin:18px 0;flex-wrap:wrap;gap:20px}
+#eventRead{scroll-margin-top:16px}
+#eventRead h3{margin-right:auto}
+#zod-guide .evRow{grid-template-columns:repeat(3,1fr);padding:10px 14px}
+.evRow .glyph{color:#a67432}
+@media(max-width:1120px){
+ #zod-guide #learn span+span{display:none}
+ #zod-guide nav button{font-size:.8rem}
+ nav{gap:9px}
+ .ideaGrid{grid-template-columns:1fr 1fr}
+ .mast{flex-wrap:wrap}
+}
+@media(max-width:990px){
+ .top{height:auto;flex-wrap:wrap;gap:0;padding-top:7px}nav{width:100%;height:65px;order:3;justify-content:space-between;gap:0}
+ #zod-guide #orbits button{font-size:.75rem}
+ .eventLayout,.junggrid{grid-template-columns:minmax(0,1fr)}
+ #zod-guide #meaningButtons button{gap:7px}
+}
+@media(max-width:760px){
+ nav{display:grid;grid-template-columns:repeat(4,1fr);height:auto;row-gap:3px;padding:5px 0}
+ #zod-guide nav button{min-height:52px;font-size:.81rem;gap:3px}
+ #orbits{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px}
+ #orbits button:first-child{grid-row:span 2}
+ #orbits .orb{--size:36px}
+ #meaningButtons .seal{width:19px;height:19px}
+ #zod-guide #meaningButtons button{font-size:.85rem;align-items:center;padding:1px 0;gap:2px;flex-direction:column;text-align:center}
+ #meaningButtons small{font-size:.71rem}
+ .ideaGrid{grid-template-columns:1fr}
+ #zod-guide .window{grid-template-columns:auto 1fr auto;gap:6px 10px}
+ .window>span:nth-child(3){grid-column:2/-1;grid-row:2}
+ .ideabar .range{margin-top:8px}
+ #zod-guide .positions{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ #zod-guide nav button{font-size:clamp(.68rem,3vw,.8rem);padding-inline:0}
+ #universe{margin-bottom:14px}
+ #zod-guide #orbits button{gap:3px;font-size:clamp(.62rem,2.8vw,.77rem)}
+ #orbits .orb{--size:32px}
+ #meaningButtons small{font-size:.68rem;line-height:1.3}
+ #meaningButtons{grid-template-columns:1fr 1fr;gap:4px}
+ #zod-guide #meaningButtons button{flex-direction:row;gap:7px;text-align:left;justify-content:flex-start;padding-left:12%;min-height:41px}
+ #zod-guide #meaningButtons button:nth-child(3){border:0}
+ .eventControls label{margin-left:0;font-size:.9rem}
+ #zod-guide .evRow{gap:3px;padding:10px 3px;font-size:.86rem}
+ .evRow .glyph{display:none}
+ .pill{padding:4px 7px;font-size:.81rem;gap:4px}
+ .seal{width:15px;height:15px;margin-right:4px}
+ #zod-guide [data-ev]{gap:6px;font-size:.86rem}
+ .evPics{--size:30px}
+ #zod-guide .practice .picker label{flex:1 0 100%}
+ .pairPics{gap:6px}
+ #zod-guide #keys button{font-size:.8rem}
+ #zod-guide .legacy .positions .pos{column-gap:6px;font-size:.85rem}
+ #zod-guide .positions .pos small{font-size:.78rem}
+ .evDetails{gap:9px}
+ .signrow .seal{display:none}
+}
+#locationBox{margin:-15px 0 13px;text-align:right;font-size:.85rem;color:var(--dim)}
+#locationBox summary{padding:6px 0;display:list-item}
+#locationBox .card{text-align:left;color:var(--ink);font-size:.95rem}
+#locationBox select{max-width:100%}
+#cityTime,#locationBox p{margin-top:11px}
+@media(max-width:930px){#locationBox{text-align:left}}
+
+#zod-guide #placeSummary{font-size:.86rem;font-weight:500}
+#zod-guide #eventCompare .evRow small{font-weight:500}
+#zod-guide #locationBox .card label{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#zod-guide .eventIntro .openforecast{margin-top:0}
+#zod-guide .evRow .pill{justify-self:start}
+#zod-guide .eventIntro h2+#janDemo{margin-top:0}
+#zod-guide .evDetails .pairPics{text-align:left}
+@media(max-width:380px){#zod-guide #placeSummary{font-size:.78rem}}
+/* Local reflection edition */
+.shadowCard h2{margin-top:5px}
+#shadowNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:19px 0}
+#zod-guide #shadowNav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 3px;background:#f7f8fa;border:1px solid #e3e6eb;border-radius:11px;font-size:.94rem;font-weight:500}
+#shadowNav .glyph{color:#8b622c;width:21px;height:21px}
+#zod-guide #shadowNav button:hover{background:#f6efdf}
+#zod-guide #shadowNav button[aria-pressed=true]{background:#23364e;color:white;border-color:#23364e}
+#shadowNav [aria-pressed=true] .glyph{color:#ffdb98}
+#story{background:#f8f6f0;border:1px solid #e7dfcf;border-radius:15px;overflow:hidden}
+.storyTitle{display:flex;align-items:center;gap:13px;padding:20px 21px 0}
+.storyTitle h3{font:normal 1.55rem/1.24 var(--serif);margin:3px 0 0;letter-spacing:-.025em}
+.storyTitle .glyph{width:46px;height:46px;padding:8px;color:#ffdc9e;background:#23364e;border-radius:50%}
+.storySteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 21px;gap:20px}
+.storySteps>div+div{border-left:1px solid #dcd5c6;padding-left:20px}
+#jungView .storySteps p{margin-top:5px}
+.ask{padding:14px 21px;background:#eeeadd}
+.ask b{margin-right:6px}
+.credit{font-size:.88rem;color:#566170;line-height:1.55;padding-top:4px}
+#zod-guide #moonPractice{color:#23364e;padding:8px 14px;border:1px solid #becad9;border-radius:10px;font-size:.94rem;font-weight:600;background:#f3f6fa}
+#zod-guide #moonPractice:hover{background:#e1eaf4}
+#zod-guide .transitInfo .kicker,#zod-guide #pairMoment,#zod-guide .geometry .kicker,#zod-guide .storyTitle .kicker{font-size:.78rem;letter-spacing:.09em}
+.transitInfo .pairPics{margin:10px 0 5px}
+#reflection .transitInfo{border-bottom:1px solid #d1d8e2;padding-bottom:13px}
+.moonNote{background:#22354e;color:#f4f6fa;border-radius:12px;padding:15px 17px;margin:14px 0}
+.moonNote>b{color:#ffe0a3}
+#zod-guide .moonNote p{margin:6px 0 0;font-size:1rem;line-height:1.48}
+#zod-guide #chartType{margin:10px 0 16px;font-size:.94rem}
+#zod-guide #pairExplorer{margin-top:14px;padding:12px 24px}
+#zod-guide #pairExplorer summary{padding:9px 0;min-height:44px;display:list-item}
+#pairMoment{margin:9px 0 12px}
+#zod-guide #pairExplorer .picker label{font-size:.94rem;min-width:125px}
+#angleResult{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;padding-bottom:10px}
+#angleResult .evDetails{margin:4px 0}
+#angleResult .symbolRead{grid-column:2;grid-row:1/4;align-self:center}
+#angleResult .caption{margin:0}
+.geometry{display:flex;align-items:center;gap:12px;background:#f6f4ee;border-radius:13px;padding:11px 15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.angleArt{width:70px;flex:none}
+.geometry b{display:block;font-size:1.08rem}
+.symbolRead{margin-top:13px}
+#eventsView .symbolRead p{margin-top:6px}
+#zod-guide .card a:focus-visible,#zod-guide textarea:focus-visible{outline:3px solid #93611b;outline-offset:3px}
+@media(max-width:900px){
+ #shadowNav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #angleResult{display:block}
+ #angleResult .evDetails{margin-bottom:12px}
+ #angleResult .caption{margin-top:8px}
+}
+@media(max-width:680px){
+ #shadowNav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #zod-guide #shadowNav button{padding:7px 1px;font-size:.875rem;flex-direction:column;gap:3px;line-height:1.25}
+ .storySteps{grid-template-columns:1fr;gap:11px;padding:14px}
+ .storySteps>div+div{border:0;border-top:1px solid #dcd5c6;padding:10px 0 0}
+ .storyTitle{padding:15px 14px 2px;gap:9px}
+ .storyTitle h3{font-size:1.32rem}
+ .ask{padding:13px 14px}.ask b{display:block;margin-bottom:3px}
+ #zod-guide #pairExplorer{padding:7px 14px}
+ .geometry{padding:11px;gap:8px;font-size:.92rem}
+ .angleArt{width:52px}
+ #zod-guide #pairExplorer .picker select{padding-right:23px}
+ #zod-guide .practice .picker label{font-size:.94rem}
+}
+@media(prefers-contrast:more){#story,.storySteps>div+div,#zod-guide #shadowNav button,.geometry{border:1px solid currentColor}}
+/* Offline edition */
+#zod-guide .top nav{gap:clamp(7px,1.1vw,17px)}
+#zod-guide .study{margin-top:14px}
+#zod-guide .study summary{display:list-item;list-style-position:inside;padding:10px 0;cursor:pointer;font-size:1rem;line-height:1.4;text-align:left;min-height:44px}
+#zod-guide .study[open]>summary{margin-bottom:8px;color:#784f1b}
+#zod-guide .study:not(.card){border-top:1px solid #dce0e5}
+#zod-guide #contextSign{margin:0 0 18px;padding:5px 20px}
+#contextBio{padding-bottom:14px}
+#zod-guide .study p,#zod-guide .blend p,#zod-guide .readingNote p,#zod-guide .bio p,.birthSection p,#birthIntro p{margin:8px 0}
+.storyContext{padding:0 21px;color:#394963}
+#zod-guide .readingNote{margin:14px 0;padding:15px 17px;border-radius:13px;background:#f7f4ed;color:#25344a;line-height:1.5}
+#zod-guide .bio{margin:12px 0}
+.bio .glyph{color:#855a21}
+.houseTag{font-size:.92rem;font-weight:600;color:#815626}
+#learnPlacement{margin-top:16px;font-size:1rem}
+#zod-guide #learnPlacement h3{font:1.45rem var(--serif);margin:0}
+#zod-guide .signrow small{line-height:1.34;font-weight:400}
+#zod-guide .idea .study{margin:0;width:100%}
+#zod-guide .idea .study summary{font-size:.92rem}
+#zod-guide #planetPeek{max-height:90vh;overflow:auto}
+#birthView{line-height:1.5}
+.birthCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:18px;align-items:start}
+#birthView h2{margin:.25em 0 .42em}
+#birthView h3{font-size:1.08rem;margin:14px 0 5px}
+#birthView label{display:grid;gap:5px;color:#283951;margin-top:13px;min-width:0;font-size:.91rem;font-weight:600}
+#zod-guide #birthView input:not([type=checkbox]),#zod-guide #birthView select{width:100%;min-width:0;max-width:100%;font:400 1rem/1.3 inherit;font-family:inherit;font-weight:400;font-size:1rem;height:46px;border-radius:10px;border:1px solid #c3cbd6;background-color:#fff;color:var(--ink);padding-left:10px}
+#zod-guide #birthView select{padding-right:31px}
+#birthView .brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:0 12px}
+#birthView .checkLine{display:flex;gap:9px;align-items:center;min-height:38px;margin-top:6px;font-weight:400}
+#birthView input[type=checkbox]{width:20px;height:20px;accent-color:#243751}
+#birthView input:disabled{opacity:.55}
+#birthView .birthActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+#zod-guide #birthView button.solid,#zod-guide #birthView .sample{padding:10px 17px;border-radius:10px;background:#23374f;color:white;font-weight:600;font-size:.96rem}
+#zod-guide #birthView .sample{background:#f0f3f7;color:#23374f;margin:10px 0 0;border:1px solid #c1ccd8}
+#zod-guide #birthView .sample:hover,#zod-guide #birthView .solid:hover{background:#395473;color:white}
+#zod-guide #bornClear{padding:0 10px;text-decoration:underline;text-underline-offset:4px}
+#birthView .caption,#birthView small{font-size:.9rem;color:#556174}
+#birthView .skyBand{padding:24px;background:radial-gradient(circle at 98% 10%,#4a6381,transparent 70%),#1c2d43;color:white;border-radius:15px}
+#zod-guide .skyBand .kicker{color:#f8d99f}
+#birthView .skyBand h2{font-size:clamp(1.7rem,3vw,2.5rem);max-width:17ch}
+#birthView .trioRow{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.trioRow>.icon,.trioRow>.glyph,.orbEmpty{width:42px;height:42px;color:#9b6b2a;flex:none;text-align:center}
+#birthView .birthSection{margin-top:18px}
+.placementGrid{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,1.55fr);align-items:start;gap:22px;margin:15px 0}
+#zod-guide #birthRows button{display:grid;grid-template-columns:auto 1fr auto;padding:10px;gap:12px;text-align:left;align-items:center;width:100%;border-bottom:1px solid var(--line);border-radius:10px;--size:34px}
+#zod-guide #birthRows button[aria-pressed=true]{background:#24364d;color:white}
+#zod-guide #birthRows button[aria-pressed=true] small{color:#e2ebf6}
+#zod-guide #birthRows button:hover:not([aria-pressed=true]){background:#f1f4f7}
+#birthRows small{display:block}
+.houseNum{font-size:.875rem}
+#birthLearn{padding:20px;border-radius:14px;background:#f3f5f8;scroll-margin-top:12px}
+#birthLearn>.blend>b{display:block;font:1.7rem/1.2 var(--serif);margin:8px 0}
+#birthLearn .moonNote small{color:#f4dfba}
+#houseTable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+#houseTable>div{border:1px solid #dbe0e6;padding:12px;border-radius:12px}
+#birthCross label{display:flex;align-items:center;margin:0;white-space:nowrap}
+#zod-guide #birthCross select{width:80px}
+#birthCross .hrow{flex-wrap:wrap}
+#crossList .study{margin:0}
+.hitMeta{color:#52637a;font-size:.95rem;margin-left:12px;font-weight:400}
+#studyLab a{color:#284e7b;text-underline-offset:3px}
+#studyLab a:focus-visible,#birthLearn:focus-visible{outline:3px solid #946428}
+#zod-guide #studyLab label{max-width:420px}
+.refTable{max-width:100%;overflow:auto}
+.refTable table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+.refTable td,.refTable th{padding:8px;border-bottom:1px solid var(--line)}
+.methodInfo li{margin:.6em 0}
+.methodInfo ul{padding-left:1.2em}
+#zod-guide #transitLabel{margin-bottom:5px}
+@media(max-width:1150px){#zod-guide #learn span+span{display:none}#zod-guide .top nav{gap:7px}}
+@media(max-width:1055px){.top{height:auto;flex-wrap:wrap;gap:0;padding-top:7px}nav{width:100%;height:65px;order:3;justify-content:space-between}}
+@media(max-width:890px){.birthCols{grid-template-columns:1fr}.birthCols .brow{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ #zod-guide .top nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;height:auto}
+ #zod-guide nav button{flex-direction:row;gap:5px;font-size:.84rem;min-height:44px}
+ #zod-guide nav .icon{width:17px;height:17px}
+ .placementGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ #birthRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #zod-guide #birthRows button{grid-template-columns:auto 1fr;gap:4px 7px;--size:26px;padding:8px;font-size:.91rem}
+ #zod-guide #birthRows button .houseNum{grid-column:2}
+ #zod-guide #birthRows button small{font-size:.83rem;overflow-wrap:anywhere}
+ .hitMeta{display:block;margin:3px 0 0}
+ #zod-guide #contextSign{padding:5px 12px}
+ .storyContext{padding:0 14px}
+ #birthLearn,.skyBand{padding:14px}
+ #zod-guide .top nav button{padding:3px 0}
+}
+@media(max-width:450px){
+ #zod-guide nav button{font-size:.8rem;flex-direction:column;min-height:47px;gap:2px}
+ #birthView .brow{grid-template-columns:minmax(0,1fr)}
+ #zod-guide #birthRows button{grid-template-columns:1fr;gap:2px}
+ #zod-guide #birthRows button .houseNum{grid-column:1}
+ .refTable table{font-size:.79rem}.refTable td,.refTable th{padding:6px 2px;overflow-wrap:anywhere}
+ #birthView .skyBand{padding:16px}
+}
+#zod-guide #birthView [hidden]{display:none!important}
+#birthView .wheelHeading{flex-wrap:wrap}
+#zod-guide #mapSettings label{display:flex;align-items:center;margin:0;gap:12px}
+#zod-guide #mapSettings select{width:84px}
+#zod-guide .isTimed .placementGrid{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px 26px}
+#placeList{grid-column:1;grid-row:1}
+.isTimed #placeList{grid-column:1/-1;grid-row:2}
+#placeList h3,#linkPanel h3,.localPairs h3{font:normal 1.36rem/1.2 var(--serif);margin:10px 0}
+#linkPanel{margin:28px 0}
+#linkList details,#zod-guide .localPairs details{margin:0}
+#zod-guide .localPairs{margin-top:18px;padding-top:6px;border-top:1px solid #c7d2db}
+#zod-guide .localPairs .hitMeta{display:block;margin:4px 0 0}
+#zod-guide .isTimed #birthRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+#zod-guide .isTimed #birthRows button{grid-template-columns:auto 1fr auto;gap:9px}
+#zod-guide .isTimed #birthRows button .houseNum{grid-column:auto}
+#mapPanel,#wheelArt,.wheelRead,#placeList{min-width:0}
+#mapPanel{scroll-margin-top:20px}
+#wheelArt{position:relative;max-width:630px;aspect-ratio:1;margin:0 auto;container-type:inline-size}
+#zod-guide #wheelArt svg{display:block;width:100%;height:auto}
+#zod-guide #wheelArt button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:8.1%;aspect-ratio:1;min-height:0;padding:0;margin:0;font-size:14px;font-size:clamp(10px,3.7cqw,23px);font-weight:650;line-height:1;border-radius:50%;background:#f4f7fb;color:#20334a;border:1.4px solid #688099;box-shadow:0 1px 2px #22384b1a}
+#zod-guide #wheelArt button[aria-pressed=true]{color:white;background:#20334b;border-color:#20334b;outline:2px solid #c2914e;outline-offset:1px}
+#zod-guide #wheelArt button:hover,#zod-guide #wheelArt button:focus-visible{outline:3px solid #875617;outline-offset:1px;background:#f7dfb7;color:#20334b;z-index:2}
+#zod-guide #wheelSelectLabel{margin:0 0 14px}
+#zod-guide #wheelPick{max-width:100%;width:100%}
+#zod-guide #backWheel{margin:10px 0}
+.angleKey{display:flex;gap:6px 13px;flex-wrap:wrap}
+.angleKey span{padding:2px 0 2px 9px;font-size:.95rem;border-left:4px solid #88541f}
+.angleKey span:nth-child(2){border-color:#106e68}
+.angleKey span:nth-child(3){border-color:#ab453c}
+.angleKey span:nth-child(4){border-color:#27558c}
+.angleKey span:nth-child(5){border-color:#78488b}
+@media(max-width:899px){
+ #zod-guide .isTimed .placementGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .isTimed #placeList{grid-column:auto;grid-row:auto}
+}
+@media(max-width:760px){
+ #zod-guide .isTimed #birthRows{grid-template-columns:minmax(0,1fr)}
+ #zod-guide .isTimed #birthRows button{grid-template-columns:auto 1fr auto}
+}
+@media(max-width:360px){
+ #zod-guide .isTimed #birthRows button{grid-template-columns:auto 1fr}
+ #zod-guide .isTimed #birthRows button .houseNum{grid-column:2}
+}
+/* In-chart questions */
+#birthView .qaLinks{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#zod-guide #birthView .qaGo{display:inline-block;font-family:inherit;font-size:.94rem;font-weight:600;line-height:1.4;padding:7px 11px;min-height:38px;max-width:100%;border:1px solid #c3d0dd;background:white;border-radius:9px;text-align:left;color:#224967;white-space:normal}
+#zod-guide #birthView .qaGo::after{content:' ›';color:#885d26}
+#zod-guide #birthView .qaGo:hover{background:#e5eef6;border-color:#587695}
+#zod-guide #birthView .trioRow .qaGo{font-size:1rem;margin-bottom:4px}
+#zod-guide #birthView .qaSymbol{color:#865b1b;margin:16px 0 7px;letter-spacing:.09em}
+#zod-guide #birthView .qaItem{margin:14px 0;line-height:1.48}
+#zod-guide #birthView .qaItem>strong{display:block;color:#1f3852;line-height:1.4}
+#zod-guide #birthView .qaItem p{margin-top:4px}
+#zod-guide #birthView .qaMore{margin:8px 0;border-top:1px solid #d4dce3}
+#zod-guide #birthView .qaMore summary{font-size:.97rem;color:#284e70}
+#zod-guide #birthView .qaMore[open]>summary{margin-bottom:2px;color:#7c531d}
+#zod-guide #birthView .qaAnswer{padding:1px 14px;border-left:3px solid #b88a4c;margin:0 0 12px 1px}
+#birthView .qaAnswer ol{padding-left:19px}
+#birthView .qaAnswer li{margin-bottom:7px}
+#zod-guide #birthView .qaPair{padding:4px 0 10px}
+#birthView .qaPair .geometry{flex-wrap:wrap}
+#birthView .qaPair .geometry>div{flex:1 1 155px}
+#birthView .qaPair .geometry>div>div b{display:inline;font-size:inherit}
+#zod-guide #chartBasics{margin:6px 0}
+#basicAngles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px}
+#zod-guide #basicAngles p{background:#f3f5f8;padding:12px;border-radius:10px;margin:0}
+#birthView #wheelArt svg [data-qa]{cursor:pointer}
+#birthView #wheelArt [data-point],#birthView #wheelArt [data-lead]{pointer-events:none}
+#birthView #wheelArt g[data-qa^="s"]:is(:hover,.qaActive)>path{stroke:#875617;stroke-width:4}
+#birthView #wheelArt g[data-qa^="h"]:is(:hover,.qaActive)>circle{fill:white;stroke:#875617;stroke-width:3}
+#birthView #wheelArt [data-qa="rise"]:is(:hover,.qaActive){fill:#ad6417}
+#birthView .qaReading #chartAspects [data-angle] path:not(.qaHit){stroke-width:2.4}
+#birthView .qaReading [data-point]{fill:#233f58;r:4px}
+#birthView #wheelArt [data-angle]:is(:hover,.qaActive){opacity:1}
+#birthView #wheelArt [data-angle]:is(:hover,.qaActive)>path:not(.qaHit){stroke-width:6}
+#birthView #wheelArt [data-angle]:is(:hover,.qaActive)>circle{stroke-width:6}
+#zod-guide #wheelPick{min-width:0;text-overflow:ellipsis}
+#zod-guide #birthLearn{overflow-wrap:anywhere}
+@media(max-width:760px){#zod-guide #birthView .qaGo{min-height:44px}}
+
+#zod-guide #birthView .qaWord{color:#21466b;display:inline;padding:0;min-height:24px;font:inherit;border:0;background:transparent;line-height:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7690aa;text-align:left}
+#zod-guide #birthView .qaWord:hover{color:#874d0f;text-decoration-thickness:2px}
+#zod-guide #birthView #wheelArt svg .qaHit{pointer-events:stroke}

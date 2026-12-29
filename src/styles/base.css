@@ -1,0 +1,107 @@
+#zod-guide{padding:8px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;container-type:inline-size;color-scheme:light dark}
+#zod-guide *{box-sizing:border-box}
+#zod-guide .atlas{--paper:light-dark(#faf8f2,#171c26);--panel:light-dark(#f1ede3,#242c39);--ink:light-dark(#202c3f,#f4efe4);--dim:light-dark(#5c6371,#b6c1d2);--line:light-dark(#dcd9d1,#3d4552);--fl:light-dark(#167360,#75d4bd);--pr:light-dark(#ae4935,#ffa68e);--fc:light-dark(#775692,#d2afe9);--qt:light-dark(#777f87,#99a6b7);--gold:light-dark(#87642f,#f1cc8c);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 20px;font-size:14px;line-height:1.45;max-width:810px;margin:auto}
+#zod-guide .brand{font:26px Georgia,serif;letter-spacing:-.6px;margin:0 0 2px}
+#zod-guide .kicker{font:600 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase}
+#zod-guide .sub{font-size:13px;color:var(--dim)}
+#zod-guide button,#zod-guide select{font:inherit;cursor:pointer;color:inherit;min-height:44px;background:transparent;border:0;margin:0}
+#zod-guide .navz{display:flex;background:var(--panel);padding:4px;margin:14px 0;border-radius:13px;gap:3px}
+#zod-guide .navz button{flex:1;padding:0 5px;font-weight:500;border-radius:10px;font-size:14px}
+#zod-guide .navz button[aria-pressed=true],#zod-guide .ring button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#zod-guide .picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+#zod-guide .picker label{display:grid;flex:1;gap:4px;min-width:0;font-size:12px;color:var(--dim)}
+#zod-guide .picker select{font-size:16px;font-weight:500;min-width:0;max-width:100%;width:100%;border:1px solid var(--line);border-radius:11px;padding:0 8px;background:var(--paper);color:var(--ink)}
+#zod-guide .mainz{display:grid;align-items:center;grid-template-columns:minmax(280px,1fr) 1fr;gap:20px}
+#zod-guide .ring{position:relative;aspect-ratio:1;width:100%;max-width:354px;margin:auto}
+#zod-guide .ring .dial{position:absolute;inset:0;width:100%;height:100%}
+#zod-guide .ring button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;font-size:13px;border-radius:50%;font-weight:600;padding:0}
+#zod-guide .ring button:hover{box-shadow:inset 0 0 0 1px var(--dim)}
+#zod-guide .core{position:absolute;inset:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#zod-guide .zname{font:clamp(21px,3.9cqw,27px)/1.25 Georgia,serif;letter-spacing:-.6px}
+#zod-guide .ruler{font-size:12px;color:var(--dim);margin-top:4px}
+#zod-guide .key{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim)}
+#zod-guide .key b{margin-right:3px;font-weight:700}
+#zod-guide .copy{display:grid;gap:9px;align-content:start}
+#zod-guide .titlez{font:24px/1.14 Georgia,serif;letter-spacing:-.4px}
+#zod-guide .line{padding-top:9px;border-top:1px solid var(--line)}
+#zod-guide .lbl{display:block;font-size:12px;font-weight:600;color:var(--dim);margin-bottom:3px}
+#zod-guide .foot{color:var(--dim);font-size:12px;border-top:1px solid var(--line);margin-top:15px;padding-top:11px}
+#zod-guide .shelf{margin-top:14px;border-top:1px solid var(--line)}
+#zod-guide summary{font-size:14px;font-weight:500;cursor:pointer;padding:13px 0}
+#zod-guide .elements{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#zod-guide .elist{background:var(--panel);padding:9px 12px;border-radius:12px}
+#zod-guide .elist button{display:flex;width:100%;align-items:center;justify-content:space-between;font-size:13px;padding:0;gap:5px}
+#zod-guide .elist button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#zod-guide .elist button span{font-size:12px}
+#zod-guide .positions{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+#zod-guide .pos{display:flex;justify-content:space-between;align-items:center;gap:6px;font-variant-numeric:tabular-nums;padding:10px 0;border-bottom:1px solid var(--line)}
+#zod-guide .pos span:last-child{text-align:right}
+#zod-guide [hidden]{display:none!important}
+@container (max-width:620px){#zod-guide .atlas{padding:15px 13px}#zod-guide .mainz{grid-template-columns:1fr;gap:17px}#zod-guide .ring{max-width:305px}#zod-guide .positions{grid-template-columns:1fr}#zod-guide .copy{gap:8px}#zod-guide .picker{gap:7px}#zod-guide .titlez{font-size:22px}#zod-guide .navz button{font-size:13px}}
+@container (max-width:465px){#zod-guide .elements{grid-template-columns:1fr}#zod-guide .picker label:nth-child(2):last-child{flex:1.2}#zod-guide .picker select{padding:0 4px}#zod-guide .picker .ev{flex-basis:100%!important}#zod-guide .picker label:first-child{flex:1}}
+#zod-guide .picker label{grid-template-columns:minmax(0,1fr)}
+#zod-guide .picker select,#zod-guide .when input{height:44px}
+#zod-guide .when{display:grid;grid-template-columns:minmax(152px,1.15fr) minmax(119px,1fr) auto;gap:9px;align-items:end}
+#zod-guide .when label{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);font-size:12px;color:var(--dim)}
+#zod-guide .when input{font:inherit;font-size:16px;min-width:0;width:100%;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:0 8px}
+#zod-guide .when input::-webkit-date-and-time-value{text-align:left}
+#zod-guide .step{display:flex;gap:6px}
+#zod-guide .step button,#zod-guide #za-repeat{border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--panel);min-width:44px;font-weight:500}
+#zod-guide .step button:disabled{opacity:.4;cursor:default}
+#zod-guide .step #za-live[aria-pressed=true]{background:var(--fl);color:var(--paper);border-color:var(--fl)}
+#zod-guide .step #za-live{width:110px}
+#zod-guide .status{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 13px;font-size:12px;color:var(--dim)}
+#zod-guide .warn{color:var(--pr);margin:8px 0}
+#zod-guide .positions .pos,#zod-guide .eventrow{width:100%;font-size:14px;border-bottom:1px solid var(--line);text-align:left;padding:10px 4px}
+#zod-guide .positions .pos:hover,#zod-guide .eventrow:hover,#zod-guide .elist button:hover{background:var(--panel)}
+#zod-guide .positions .pos[aria-pressed=true]{color:var(--fl);font-weight:600}
+#zod-guide .positions .pos{display:grid;grid-template-columns:auto 1fr;row-gap:3px}
+#zod-guide .positions .pos span:nth-child(2){text-align:right}
+#zod-guide .positions .pos small{grid-column:1/-1;color:var(--dim);font-size:12px;font-weight:400}
+#zod-guide .eventrow{display:grid;grid-template-columns:65px 1fr auto;gap:6px;align-items:center}
+#zod-guide .eventrow span:last-child{font-size:12px;color:var(--dim)}
+#zod-guide #za-list{margin-top:6px}
+#zod-guide .elist button small{display:block;color:var(--dim);font-size:12px;text-align:left}
+#zod-guide .elist button span:first-child{font-size:14px;text-align:left}
+#zod-guide .elist button{padding:6px 0}
+#zod-guide .elist button span:last-child{white-space:nowrap}
+#zod-guide .elist button[aria-pressed=true]{text-decoration:none;font-weight:600}
+#zod-guide .elist button[aria-pressed=true] span:first-child{color:var(--fl)}
+#zod-guide .phase{color:var(--dim);margin:6px 0 12px}
+#zod-guide .when input,#zod-guide .status{font-variant-numeric:tabular-nums}
+@container (max-width:565px){#zod-guide .when{grid-template-columns:1.2fr 1fr;gap:7px}#zod-guide .step{grid-column:1/-1}#zod-guide .step button{flex:1}#zod-guide .step #za-live{flex:1.5}#zod-guide .when input{padding:0 4px}#zod-guide .eventrow{grid-template-columns:51px 1fr auto;font-size:13px}#zod-guide .step button{padding:0 5px}}
+#zod-guide .picker #za-planet-label{flex:1.45}
+#zod-guide .helper{color:var(--dim);font-size:13px;margin:-3px 0 10px}
+#zod-guide .helper strong{font-weight:600;color:var(--ink)}
+#zod-guide .key{gap:0 4px}
+#zod-guide .key button{font-size:12px;padding:0 5px;border-radius:8px;min-width:48px}
+#zod-guide .key button:hover,#zod-guide .key button[aria-expanded=true]{background:var(--panel);color:var(--ink)}
+#zod-guide .key button span{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+#zod-guide .keyinfo{padding:10px 12px;background:var(--panel);border-radius:10px;font-size:13px;margin:0 auto;max-width:354px}
+#zod-guide .tone{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+#zod-guide .mark{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--tone) 12%,var(--paper));padding:4px 9px;border-radius:8px}
+#zod-guide .guide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+#zod-guide .guide>div{background:var(--panel);padding:14px;border-radius:13px}
+#zod-guide .guide .kicker{margin-bottom:6px}
+#zod-guide .reason{display:grid;gap:10px;padding:0 0 12px}
+#zod-guide .reason b{font-weight:600}
+#zod-guide .keyinfo b{color:var(--ink)}
+#zod-guide .copy{gap:11px}
+#zod-guide .copy .lbl{font-size:13px;color:var(--ink)}
+#zod-guide .copy .line{padding-top:11px}
+#zod-guide #za-guide{margin-top:8px}
+#zod-guide .elist small{font-weight:400}
+#zod-guide .picker label{color:var(--ink);font-weight:500}
+@container (max-width:570px){#zod-guide .guide{grid-template-columns:1fr}#zod-guide .guide>div{padding:12px}#zod-guide .key button{padding:0 4px}}
+@container (max-width:380px){#zod-guide .picker #za-planet-label{flex-basis:100%}}
+.o0{background-image:url(../assets/sun.webp);background-size:auto 121%;background-position:50% 50%}
+.o1{background-image:url(../assets/moon.webp);background-size:auto 111%;background-position:50% 50%}
+.o2{background-image:url(../assets/mercury.webp);background-size:auto 112%;background-position:50% 50%}
+.o3{background-image:url(../assets/venus.webp);background-size:auto 116%;background-position:50% 50%}
+.o4{background-image:url(../assets/mars.webp);background-size:auto 110%;background-position:50% 50%}
+.o5{background-image:url(../assets/jupiter.webp);background-size:auto 110%;background-position:53% 50%}
+.o6{background-image:url(../assets/saturn.webp);background-size:104% auto;background-position:50% 50%}
+.o7{background-image:url(../assets/uranus.webp);background-size:auto 109%;background-position:50% 50%}
+.o8{background-image:url(../assets/neptune.webp);background-size:auto 110%;background-position:47% 50%}
+.o9{background-image:url(../assets/pluto.webp);background-size:auto 135%;background-position:50% 50%}
+.o10{background-image:url(../assets/earth.webp);background-size:auto 128%;background-position:51% 50%}
