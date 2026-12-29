@@ -1,26 +1,48 @@
 const simple=document.getElementById('simple'),classic=document.getElementById('classic');
 const $=q=>simple.querySelector(q);
 let toolsView;
-function switchView(full){
- simple.hidden=full;
- classic.hidden=!full;
- document.getElementById('simpleStyle').media=full?'not all':'all';
- document.getElementById('classicStyle').media=full?'all':'not all';
- if(full){
-  toolsView??=initClassic();
-  toolsView.open(selected);
-  document.getElementById('backSimple').focus()
- }else{
-  if(selected!==toolsView.sign()){
-   selected=toolsView.sign();
-   if(mode!=='chart')draw()
-  }
-  paintSky();$('#full').focus()
+// The planner keeps its existing controls, data and handlers under the simple header.
+function syncPlannerHeader(planner,s){
+ simple.hidden=!planner;
+ classic.querySelector('header').hidden=planner;
+ simple.classList.toggle('planning',planner);
+ if(planner){
+  mode='opportunities';
+  selected=s;
+  updateHeader()
  }
+}
+function openAlmanac(planner=false){
+ classic.hidden=false;
+ document.getElementById('simpleStyle').media='not all';
+ document.getElementById('classicStyle').media='all';
+ toolsView??=initClassic();
+ toolsView.open(selected,planner);
+ if(!planner)document.getElementById('backSimple').focus();
  window.scrollTo(0,0)
 }
-$('#full').onclick=()=>switchView(true);
-document.getElementById('backSimple').onclick=()=>switchView(false);
+function showSimple(){
+ if(!classic.hidden)selected=toolsView.sign();
+ simple.hidden=false;
+ classic.hidden=true;
+ simple.classList.remove('planning');
+ document.getElementById('simpleStyle').media='all';
+ document.getElementById('classicStyle').media='not all';
+ updateHeader()
+}
+$('#full').onclick=()=>openAlmanac();
+document.getElementById('backSimple').onclick=()=>{
+ const changed=selected!==toolsView.sign();
+ selected=toolsView.sign();
+ if(mode==='opportunities')openAlmanac(true);
+ else{
+  showSimple();
+  if(changed&&mode!=='chart')draw();
+  paintSky()
+ }
+ $('#full').focus();
+ window.scrollTo(0,0)
+};
 const glyph=i=>String.fromCodePoint(9800+i)+'︎';
 const fmt=(d,options={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',options);
 const full=d=>fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -66,7 +88,7 @@ function daily(){
  ${lifeCards(r)}
  <details><summary>How to read the outlook</summary><p>Ease suggests room to move, tension suggests a trade-off, and focus points to a priority. The bars show independent symbolic strengths, not probabilities. The strongest sets the day’s theme.</p><p>We compare the Sun through Saturn with the middle of your sign at local noon, giving the Moon extra weight. The sky map’s stars are reference points only. Each life area explains which planets it uses.</p></details>`
 }
-const options=(value,lasting=false)=>`<select id="range" aria-label="Outlook period">${(lasting?[0,1,2,3,12]:[1,2,12]).map(m=>`<option value="${m}" ${value===m?'selected':''}>${m===0?'Lasting compatibility':m===12?'Next year':m===1?'Next month':'Next '+m+' months'}</option>`).join('')}</select>`;
+const options=(value,lasting=false)=>`<select id="${lasting?'matchRange':'range'}" aria-label="Outlook period">${(lasting?[0,1,2,3,12]:[1,2,12]).map(m=>`<option value="${m}" ${value===m?'selected':''}>${m===0?'Lasting compatibility':m===12?'Next year':m===1?'Next month':'Next '+m+' months'}</option>`).join('')}</select>`;
 function birthForm(){
  return `<section class="hero short"><small>Personal outlook</small><h1>Your birth chart</h1><p>See your strengths and make a plan for the next month, two months or year.</p></section>
  <form autocomplete="off"><h2>Birth details</h2><p>Your details stay in this tab. Clear them anytime or reload to start over.</p>
@@ -158,8 +180,7 @@ function signComparison(s,featured,opposite,datedTip){
   const key=[signs[Math.min(s,m.i)],signs[Math.max(s,m.i)]].join(' ');
   return `<p>${tied?`<b>${m.name}</b> · `:''}${pairNotes[key]}</p>${datedTip(m)}`
  }).join('');
- return `<section class="signComparison" aria-labelledby="compareTitle">
- <h1 id="compareTitle">Compatibility for ${signs[s]}</h1>
+ return `<section class="signComparison" aria-label="Compatibility for ${signs[s]}">
  <p>Sun-sign suggestions for reflection. They can’t predict how a relationship will turn out.</p>
  <div class="pairCards">
  <article aria-labelledby="matchLabel matchNames">
@@ -185,7 +206,7 @@ function signComparison(s,featured,opposite,datedTip){
  <p>In Swedish register data, <a href="https://doi.org/10.1186/s41118-020-00103-5" target="_blank" rel="noopener noreferrer">Helgertz and Scott (2020)</a> found no consistent evidence that astrologically favored couples married more often or divorced less often.</p>
  </details></section>`
 }
-function compatibility(){
+function compatibility(selected){
  const {featured,opposite,others}=pairingGroups(selected,today,period);
  const dateLabel=d=>fmt(d,{month:'short',day:'numeric',year:'numeric'});
  function connectionTip(peak,gap){
@@ -205,12 +226,16 @@ function compatibility(){
  <div class="grid">${others.slice(0,4).map(card).join('')}</div>
  <details><summary>Other signs</summary><div class="grid">${others.slice(4).map(card).join('')}</div></details>`
 }
-function draw(){
- const keepSky=$('.dailyMath')?.open,keepChart=$('.chartExplainer')?.open;
+function updateHeader(){
  simple.querySelectorAll('nav [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  $('.picker span').textContent=glyph(selected);
  $('#sign').value=selected;
- $('main').innerHTML=mode==='today'?daily():mode==='chart'?birthView():compatibility();
+}
+function draw(){
+ updateHeader();
+ if(mode==='opportunities')return;
+ const keepSky=$('.dailyMath')?.open,keepChart=$('.chartExplainer')?.open;
+ $('main').innerHTML=mode==='today'?daily():birthView();
  if(keepSky&&$('.dailyMath'))$('.dailyMath').open=true;
  if(keepChart&&$('.chartExplainer'))$('.chartExplainer').open=true;
  if($('#zone'))attachZoneSearch($('#zone'));
@@ -221,11 +246,11 @@ simple.addEventListener('change',e=>{
  if(e.target.id==='skyCity'){siteKey=e.target.value;paintSky();return}
  if(e.target.id==='sign'){
   selected=+e.target.value;
+  if(mode==='opportunities'){toolsView.open(selected,true);return}
   if(mode==='chart')mode='today';
   day=0
  }else if(e.target.id==='range'){
-  if(mode==='chart')span=+e.target.value;
-  else period=+e.target.value
+  span=+e.target.value
  }else return;
  draw();
  if(e.target.id==='range')$('#range').focus({preventScroll:true})
@@ -244,6 +269,8 @@ simple.addEventListener('click',e=>{
   $('#chartLife [aria-pressed=true]').focus({preventScroll:true});
   return
  }
+ if(b.dataset.mode==='opportunities'){openAlmanac(true);return}
+ if(b.dataset.mode&&!classic.hidden)showSimple();
  if(b.dataset.mode){if(mode==='today'&&b.dataset.mode==='today'){day=0;skyOffset=0}mode=b.dataset.mode;editing=false}
  else if(b.dataset.day!==undefined){day=+b.dataset.day;skyOffset=0}
  else if(b.id==='clear'){chart=null;editing=false;span=1;chartUnit='today'}

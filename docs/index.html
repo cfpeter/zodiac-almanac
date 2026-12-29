@@ -2,13 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9BE5qHlB6gF6uQK5VMk4n6J+pyCD1/q0lxdW13adFOY=' 'sha256-pCsRNuJxFqB2Durz60puQ7XqroYVihNp9bcr66A55pk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9BE5qHlB6gF6uQK5VMk4n6J+pyCD1/q0lxdW13adFOY=' 'sha256-qT870fuqIX82O21L6xoKb1SBOkSSgblzPPIiLFpcWSo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f8f7f3">
 <title>Zodiac Almanac | Zodiac Signs, Birth Charts &amp; Compatibility</title>
 <meta name="description" content="Explore zodiac signs, daily astrology insights, birth charts, and compatibility with Zodiac Almanac. Calculations run on your device.">
-<link rel="canonical" href="https://zodiacalmanac.app/">>
+<link rel="canonical" href="https://zodiacalmanac.app/">
 <style id="classicStyle" media="not all">#zod-guide{padding:8px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;container-type:inline-size;color-scheme:light dark}
 #zod-guide *{box-sizing:border-box}
 #zod-guide .atlas{--paper:light-dark(#faf8f2,#171c26);--panel:light-dark(#f1ede3,#242c39);--ink:light-dark(#202c3f,#f4efe4);--dim:light-dark(#5c6371,#b6c1d2);--line:light-dark(#dcd9d1,#3d4552);--fl:light-dark(#167360,#75d4bd);--pr:light-dark(#ae4935,#ffa68e);--fc:light-dark(#775692,#d2afe9);--qt:light-dark(#777f87,#99a6b7);--gold:light-dark(#87642f,#f1cc8c);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 20px;font-size:14px;line-height:1.45;max-width:810px;margin:auto}
@@ -1049,6 +1049,39 @@ nav{gap:clamp(9px,1.25vw,20px)}
 
 #plClockLabel{margin-bottom:6px}
 
+#zod-guide.matching #za-clock :is(.datebox,#za-live,.status,.warn,#za-note){display:none}
+#compatibility article,#compatibility details{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+#compatibility details{margin-top:15px}
+#compatibility summary{cursor:pointer;font-weight:600}
+#compatibility p+p,#compatibility summary+p{margin-top:12px}
+#compatibility .section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+#zod-guide #matchRange{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}
+#compatibility .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-top:16px}
+#compatibility h3{font:1.45rem var(--serif);margin:8px 0}
+#compatibility small{color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+#compatibility .pairCards details{border:0;border-top:1px solid var(--line);border-radius:0;margin-top:auto;padding:14px 0 0}
+#compatibility .pairSources{padding:12px 0 0;border:0;background:none}
+.pairCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
+.pairCards article{display:flex;flex-direction:column;align-self:stretch;padding:24px}
+.pairHead{display:flex;gap:16px;align-items:center;margin-bottom:15px}
+.pairHead span{display:grid;place-items:center;width:58px;height:58px;flex:none;background:#fbf1dd;color:#986a26;border-radius:50%;font:32px Georgia,serif}
+.pairHead small{color:#88601e;font-size:11px}
+.pairHead h2{margin:4px 0 0;font-size:30px}
+.pairCards article+article .pairHead span{background:#e8eff9;color:#41608b}
+.pairCards article+article small{color:#41608b}
+.pairCards article>p{margin-bottom:18px}
+.pairCards details{margin-top:auto;border:0;border-top:1px solid #e4e2db;padding:14px 0 0;box-shadow:none;border-radius:0;font-size:14px}
+@media(max-width:700px){
+.pairCards{grid-template-columns:1fr;gap:12px;margin-top:14px}
+.pairCards article{padding:17px}
+.pairHead{margin-bottom:10px;gap:12px}
+.pairHead h2{font-size:26px}
+.pairHead span{width:48px;height:48px;font-size:27px}
+}
+.pairSources{padding:12px 0 0;background:none;border:0;box-shadow:none;margin-top:4px;font-size:14px;color:#505c6d}
+.pairSources a{color:#355983;text-underline-offset:2px}
+.pairCards .datedTip{font-size:14px;color:#355983}
+
 #zod-guide .mast{padding:18px 0;gap:12px}
 #zod-guide h1{font-size:clamp(1.65rem,3vw,2.25rem)}
 #sectionBrief{border-radius:18px;padding:clamp(18px,2.3vw,28px);margin-bottom:18px;background:linear-gradient(115deg,#08162a,#173550);color:white;scroll-margin:14px}
@@ -1072,6 +1105,46 @@ nav{gap:clamp(9px,1.25vw,20px)}
 }
 @media print{#sectionBrief{background:white;color:black}#sectionBrief small,#sectionBrief p{color:inherit}}
 #zod-guide .videoNote small{color:var(--gold);font-size:.82rem;letter-spacing:0;text-transform:none}
+
+/* Keep the same dashboard header above the activity planner. */
+#simple.planning main,#simple.planning footer{display:none}
+#simple.planning header{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fffefa}
+#simple.planning header *{box-sizing:border-box}
+#simple.planning header .wrap,#simple.planning nav,#simple.planning .brand{display:flex;align-items:center}
+#simple.planning header .wrap{width:min(1160px,91%);justify-content:space-between}
+#simple.planning .brand{font:26px Georgia,serif;letter-spacing:-.035em;gap:10px}
+#simple.planning svg,#simple.planning .picker span{color:#a87932}
+#simple.planning nav{gap:26px;height:auto;padding:0}
+#simple.planning button{color:#646c7a;background:none;cursor:pointer;font:inherit;font-weight:500;border:0;border-bottom:3px solid transparent;height:80px;padding:4px 6px 0}
+#simple.planning button[aria-pressed=true]{color:#182740;border-color:#b88a46;font-weight:600}
+#simple.planning #full{color:#82602c}
+#simple.planning .picker{position:relative;margin:0}
+#simple.planning .picker span{position:absolute;left:13px;top:8px;font:22px Georgia;pointer-events:none}
+#simple.planning select{appearance:auto;min-width:160px;font:inherit;background:white;color:inherit;border:1px solid #dcdad2;border-radius:10px;padding:10px 8px 10px 42px}
+@media(max-width:1020px){
+ #simple.planning nav{gap:6px}
+ #simple.planning .brand{font-size:20px}
+ #simple.planning button{font-size:14px;padding-inline:4px}
+}
+@media(max-width:850px){
+ #simple.planning header .wrap{flex-wrap:wrap;padding-top:12px;width:94%}
+ #simple.planning nav{order:3;width:100%;justify-content:space-between}
+ #simple.planning button{height:52px}
+ #simple.planning select{min-width:0;padding:9px 4px 9px 34px;font-size:14px}
+ #simple.planning .picker span{left:8px;font-size:18px}
+ #simple.planning .brand{gap:5px}
+ #simple.planning .brand svg{width:30px}
+}
+@media(max-width:480px){
+ #simple.planning header .wrap{width:92%}
+ #simple.planning button{font-size:12px;padding-inline:0}
+ #simple.planning .brand{font-size:18px}
+}
+@media print{#simple.planning{display:none}}
+@media(min-width:380px) and (max-width:700px){
+ #simple.planning + #classic .controls .datebox{grid-column:1;grid-row:1;gap:4px;padding-inline:6px}
+ #simple.planning + #classic .controls #za-live{padding-inline:10px}
+}
 </style>
 <style id="simpleStyle">*{box-sizing:border-box}
 :root{color:#182740;background:#f8f7f3;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -1171,7 +1244,7 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 .hero.withSky{background:linear-gradient(110deg,#08162a,#142e4a);display:grid;grid-template-columns:45% 53%;gap:2%;align-items:center;padding:22px 3.5%}
 .withSky::before,.withSky::after{display:none}
 .withSky p,.withSky .meters{max-width:100%;width:100%}
-.skyPanel{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:15px;align-items:center}
+.skyPanel{display:grid;grid-template-columns:minmax(0,360px) minmax(200px,280px);justify-content:center;gap:clamp(16px,4vw,56px);align-items:center}
 .skymap{width:100%;display:block;font:11px -apple-system,sans-serif;text-anchor:middle;dominant-baseline:central}
 .skyControls{font-size:13px;color:#e7edf5}
 .skyControls select{display:block;appearance:auto;width:100%;color:white;background:#1a3652;border:1px solid #54708b;padding:8px;margin:9px 0;font-size:14px}
@@ -1185,15 +1258,14 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 .skyFoot~details:nth-of-type(-n+2){margin:0;border:0;border-top:1px solid #deded9;background:none;border-radius:0;padding:11px 0;font-size:14px;box-shadow:none}
 @media(max-width:1080px){
 .hero.withSky{grid-template-columns:40% 58%;padding:24px 3%}
-.skyPanel{grid-template-columns:minmax(0,1fr) 175px;gap:6px}
 .reading h1{font-size:44px}.reading p{font-size:15px}.reading .meters{font-size:12px;gap:12px}
 }
 @media(max-width:870px){
-.hero.withSky{display:block;padding:22px}.skyPanel{margin-top:20px;border-top:1px solid #ffffff36;padding-top:14px;grid-template-columns:minmax(0,1fr) 42%;gap:15px}
+.hero.withSky{display:block;padding:22px}.skyPanel{margin-top:20px;border-top:1px solid #ffffff36;padding-top:14px;grid-template-columns:minmax(0,300px) minmax(175px,36%);gap:15px}
 .reading h1{margin:8px 0}.skymap{max-width:300px;margin:auto}.reading .meters{margin-top:15px}
 }
 @media(max-width:550px){
-.hero.withSky{padding:18px}.skyPanel{display:block}.reading h1{font-size:36px}.reading small{letter-spacing:.08em}
+.hero.withSky{padding:18px}.skyPanel{display:block}.skymap{max-width:272px;margin:0 auto 8px;font-size:12px}.reading h1{font-size:36px}.reading small{letter-spacing:.08em}
 .skyControls{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 .skyControls select,.legend,.times{margin:0;min-width:0;font-size:12px}
 .skyFoot b{display:block;margin:2px 0}.legend span{display:block}.legend span+span{margin:0}
@@ -1209,27 +1281,6 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 @media(max-width:640px){
 .lifeTabs{width:100%}.lifeTabs button{flex:1;padding:9px 2px;font-size:13px}
 }
-.signComparison h1{font-size:clamp(29px,3vw,40px);margin:0 0 10px}
-.pairCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
-.pairCards article{display:flex;flex-direction:column;align-self:stretch;padding:24px}
-.pairHead{display:flex;gap:16px;align-items:center;margin-bottom:15px}
-.pairHead span{display:grid;place-items:center;width:58px;height:58px;flex:none;background:#fbf1dd;color:#986a26;border-radius:50%;font:32px Georgia,serif}
-.pairHead small{color:#88601e;font-size:11px}
-.pairHead h2{margin:4px 0 0;font-size:30px}
-.pairCards article+article .pairHead span{background:#e8eff9;color:#41608b}
-.pairCards article+article small{color:#41608b}
-.pairCards article>p{margin-bottom:18px}
-.pairCards details{margin-top:auto;border:0;border-top:1px solid #e4e2db;padding:14px 0 0;box-shadow:none;border-radius:0;font-size:14px}
-@media(max-width:700px){
-.pairCards{grid-template-columns:1fr;gap:12px;margin-top:14px}
-.pairCards article{padding:17px}
-.pairHead{margin-bottom:10px;gap:12px}
-.pairHead h2{font-size:26px}
-.pairHead span{width:48px;height:48px;font-size:27px}
-}
-.pairSources{padding:12px 0 0;background:none;border:0;box-shadow:none;margin-top:4px;font-size:14px;color:#505c6d}
-.pairSources a{color:#355983;text-underline-offset:2px}
-.pairCards .datedTip{font-size:14px;color:#355983}
 .lifeGrid{margin-top:16px;align-items:start}
 .lifeGrid article{display:flex;flex-direction:column;align-self:stretch;min-width:0}
 .lifeGrid article>p{margin-bottom:16px}
@@ -1277,7 +1328,7 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 <g id="rays"><path d="M0 -24L2 -10L0 -6L-2 -10Z" fill="currentColor"/><path d="M4 -10L7 -17M-4 -10L-7 -17"/></g>
 <g id="quarter"><use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(90)"/></g>
 <use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#rays" transform="rotate(315)"/><circle r="9"/><circle r="4" fill="currentColor"/></svg>Zodiac Almanac</div>
-<nav><button data-mode="today">Today</button><button data-mode="chart">Birth chart</button><button data-mode="matches">Compatibility</button><button id="full" type="button">Full almanac ↗</button></nav>
+<nav><button data-mode="today">Today</button><button data-mode="chart">Birth chart</button><button data-mode="opportunities">Opportunities</button><button id="full" type="button">Full almanac ↗</button></nav>
 <label class="picker"><span aria-hidden="true"></span><select aria-label="Choose your sign" id="sign"></select></label>
 </div></header>
 <main class="wrap"></main>
@@ -1290,7 +1341,7 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 <button id="home" type="button" aria-label="Zodiac Almanac dashboard">
 <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="20" cy="20" r="13.5"/><path d="M20 1Q21 18 39 20Q21 22 20 39Q18 22 1 20Q18 18 20 1Z" fill="currentColor"/><path d="m7 7 7 7m12 12 7 7m0-26-7 7M14 26l-7 7"/></svg>
 Zodiac Almanac</button>
-<nav aria-label="Main"><button data-mode="3">Dashboard</button><button data-mode="8">Birth chart</button><button data-mode="7">Sky events</button><button data-mode="5">Opportunities</button><button data-mode="0">Forecast</button><button data-mode="6">Jung</button><button data-mode="4">All signs</button><button data-mode="1">Pair signs</button><button data-mode="2">Planets</button></nav>
+<nav aria-label="Main"><button data-mode="3">Dashboard</button><button data-mode="8">Birth chart</button><button data-mode="7">Sky events</button><button data-mode="9">Compatibility</button><button data-mode="0">Forecast</button><button data-mode="6">Jung</button><button data-mode="4">All signs</button><button data-mode="1">Pair signs</button><button data-mode="2">Planets</button></nav>
 <button id="learn" aria-haspopup="dialog"><span aria-hidden="true">?</span> <span>How it works</span></button>
 </div></header>
 <noscript>Open this downloaded HTML in a browser with JavaScript enabled. A document preview may disable the interactive app.</noscript>
@@ -1299,7 +1350,7 @@ Zodiac Almanac</button>
 <div><div class="dateline" id="dateTitle"></div>
 <h1 id="pageTitle">Opportunity planner</h1></div>
 <div id="za-clock">
-<div id="plClockLabel" class="kicker" hidden>Sun sign · Start date · Los Angeles time</div><div id="transitLabel" class="kicker" hidden>Transit date · Los Angeles</div><div class="controls">
+<div id="plClockLabel" class="kicker" hidden>Start date · Los Angeles time</div><div id="transitLabel" class="kicker" hidden>Transit date · Los Angeles</div><div class="controls">
 <label class="signbox"><span class="sr">Your Sun sign</span><span id="symbol"></span><select id="dashSign" aria-label="Sun sign"></select></label>
 <div class="datebox"><input id="za-date" aria-label="Los Angeles date" type="date" min="0001-01-01" max="9999-12-31" required><input id="za-time" aria-label="Los Angeles time" type="time" required></div>
 <button type="button" id="za-live" aria-pressed="true">● Live</button></div>
@@ -1308,6 +1359,7 @@ Zodiac Almanac</button>
 <div class="sub" id="za-note" hidden>Distant dates are estimates. All dates use the Gregorian calendar.</div>
 </div></div>
 <section id="sectionBrief" aria-live="polite" hidden aria-label="Section takeaway"><small></small><h2></h2><p></p></section>
+<div id="compatibility" hidden></div>
 <section id="planner" hidden aria-label="Opportunity planner">
  <div class="plSetup">
   <label>What do you want to do?<select id="plGoal"></select></label>
@@ -3063,7 +3115,7 @@ function initClassic(){
  const chosen=()=>body.value==='auto'?ruling[+sign.value]:+body.value;
  skySign.onchange=()=>{sign.value=skySign.value;render()};
  const phaseLabels=['New Moon','Waxing crescent','First quarter','Waxing gibbous','Full Moon','Waning gibbous','Last quarter','Waning crescent'];
- let mode=5,live=true,instant=Date.now(),sky=[],cacheMonth='',eventName='',isValid=true;
+ let mode=3,live=true,instant=Date.now(),sky=[],cacheMonth='',eventName='',isValid=true;
  const skyRows=bodies.map((name,i)=>{
   const b=document.createElement('button');b.type='button';b.className='pos';
   b.onclick=()=>{body.value=i;mode=0;eventName='';render();body.focus({preventScroll:true});window.scrollTo(0,0)};
@@ -3231,6 +3283,7 @@ function initClassic(){
   '<circle cx="6" cy="16" r="4"/><circle cx="17" cy="7" r="4"/><path d="M2 4q17 0 19 17M3 21h18"/>',
   '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M6 18L18 6"/><circle cx="12" cy="12" r="3" fill="white"/>'
  ];
+ tabShapes[9]='<path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/>';
  all('nav [data-mode]').forEach(b=>{b.innerHTML=svgIcon(tabShapes[+b.dataset.mode])+'<span>'+b.textContent+'</span>'});
  const rail=$('#orbits'),peek=$('#planetPeek'),colorBox=$('#meaning');
  const cards=[10,0,1,2,3,4,5,6,7,8,9];
@@ -3427,7 +3480,7 @@ function initClassic(){
   const a=+sign.value;
   dashSign.value=a;
   $('#symbol').innerHTML=glyph(a);
-  $('.signbox').hidden=![3,5,6,7].includes(mode);
+  $('.signbox').hidden=![3,6,7,9].includes(mode);
   $('#ideas').hidden=mode!==5||!isValid;
   $('#jungView').hidden=mode!==6||!isValid;
   $('#eventsView').hidden=mode!==7||!isValid;
@@ -3440,8 +3493,8 @@ function initClassic(){
   $('#legacy').hidden=mode>2||(!isValid&&mode!==1);
   $('#dashboard').hidden=mode!==3||!isValid;
   $('#allsigns').hidden=mode!==4||!isValid;
-  $('#dateTitle').textContent=mode===8?'Offline · Personal exploration':mode===1?'Explore two Sun signs':isValid?fullDate(instant):'Choose a date';
-  $('#pageTitle').textContent=['Forecast for '+signs[a],'Pair signs','Planetary positions',(live?'Today for ':'Overview for ')+signs[a],'All signs','Opportunity planner','Jung’s perspective','Sky events for '+signs[a],'Birth chart'][mode];
+  $('#dateTitle').textContent=mode===8?'Offline · Personal exploration':mode===9?'Sun signs · '+full(today):mode===1?'Explore two Sun signs':isValid?fullDate(instant):'Choose a date';
+  $('#pageTitle').textContent=['Forecast for '+signs[a],'Pair signs','Planetary positions',(live?'Today for ':'Overview for ')+signs[a],'All signs','Opportunities','Jung’s perspective','Sky events for '+signs[a],'Birth chart','Compatibility for '+signs[a]][mode];
   $('#aboutText').textContent='Astronomy Engine · Tropical zodiac · Symbolic readings for reflection · No scientific prediction or diagnosis';
   if(!isValid)return;
   if(mode===4)compareSigns();
@@ -5073,7 +5126,7 @@ function sectionBrief(a){
  const name=signs[a];
  const bySign=name+' · Sky positions interpreted by Sun sign';
  $('#sectionBrief').hidden=true;
- $('#skyShelf').hidden=mode===8||mode===1||!isValid;
+ $('#skyShelf').hidden=mode===8||mode===1||mode===9||!isValid;
  $('#planExtras').hidden=mode!==5||!isValid||$('#ideas').hidden;
  if(mode===8)return birthBrief();
  if(mode===1){
@@ -5099,7 +5152,8 @@ function sectionBrief(a){
   brief('Whole signs · Symbolic comparison','Most '+tags[k].toLowerCase()+' · '+leaders.join(', '),
    ''+Math.max(...totals)+' of 10 placements fall in this category for '+(leaders.length>1?'each sign listed':'this sign')+'. Choose a sign to see its daily reading.')
  }else if(mode===5){
-  if($('#plResults').hidden)brief('Opportunity planner · Dates unavailable','Check your date range',$('#plAlert').textContent)
+  if(!$('#plResults').hidden)plannerBrief();
+  else brief('Opportunity planner · Dates unavailable','Check your date range',$('#plAlert').textContent)
  }else if(mode===6)jungBrief();
  else if(mode===7&&eventKey===parts(instant).date&&currentEvents.length)eventBrief(currentEvents[eventIndex],a)
 }
@@ -5120,7 +5174,24 @@ function eventBrief(ev,a){
 }
 
 // app/render.js
+ const matches=$('#compatibility');
+ function showMatches(){
+  const key=[sign.value,+today,period].join('/');
+  if(matches.dataset.key===key)return;
+  matches.innerHTML=compatibility(+sign.value);
+  matches.dataset.key=key
+ }
+ matches.onchange=e=>{
+  if(e.target.id!=='matchRange')return;
+  period=+e.target.value;
+  showMatches();
+  $('#matchRange').focus({preventScroll:true})
+ };
  function render(){
+  if(!classic.hidden)syncPlannerHeader(mode===5,+sign.value);
+  root.classList.toggle('matching',mode===9);
+  matches.hidden=mode!==9;
+  if(mode===9)showMatches();
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
   $('#za-clock').hidden=mode===1;cal.hidden=mode===1||!isValid;
   $('#za-sky').hidden=mode!==2||!isValid;$('#za-read').hidden=mode===2||(!isValid&&mode===0);
@@ -5178,7 +5249,7 @@ function eventBrief(ev,a){
  all('[data-mode]').forEach(x=>x.onclick=()=>{go(+x.dataset.mode)});
  sign.onchange=other.onchange=render;body.onchange=()=>{eventName='';render()};update(Date.now())
 
-return {open(s){if(+sign.value!==s){dashSign.value=s;dashSign.onchange()} tick();render()},sign:()=>+sign.value}}
+return {open(s,planner){if(planner)mode=5;else if(mode===5)mode=3;if(+sign.value!==s){sign.value=s;expanded=-1;filter=-1} tick();render()},sign:()=>+sign.value}}
 // Each question interprets the computed tone for its own time horizon.
 const reflections={
  Life:[
@@ -5278,26 +5349,48 @@ function lifeCards(r,natal=null,unit='today'){
 const simple=document.getElementById('simple'),classic=document.getElementById('classic');
 const $=q=>simple.querySelector(q);
 let toolsView;
-function switchView(full){
- simple.hidden=full;
- classic.hidden=!full;
- document.getElementById('simpleStyle').media=full?'not all':'all';
- document.getElementById('classicStyle').media=full?'all':'not all';
- if(full){
-  toolsView??=initClassic();
-  toolsView.open(selected);
-  document.getElementById('backSimple').focus()
- }else{
-  if(selected!==toolsView.sign()){
-   selected=toolsView.sign();
-   if(mode!=='chart')draw()
-  }
-  paintSky();$('#full').focus()
+// The planner keeps its existing controls, data and handlers under the simple header.
+function syncPlannerHeader(planner,s){
+ simple.hidden=!planner;
+ classic.querySelector('header').hidden=planner;
+ simple.classList.toggle('planning',planner);
+ if(planner){
+  mode='opportunities';
+  selected=s;
+  updateHeader()
  }
+}
+function openAlmanac(planner=false){
+ classic.hidden=false;
+ document.getElementById('simpleStyle').media='not all';
+ document.getElementById('classicStyle').media='all';
+ toolsView??=initClassic();
+ toolsView.open(selected,planner);
+ if(!planner)document.getElementById('backSimple').focus();
  window.scrollTo(0,0)
 }
-$('#full').onclick=()=>switchView(true);
-document.getElementById('backSimple').onclick=()=>switchView(false);
+function showSimple(){
+ if(!classic.hidden)selected=toolsView.sign();
+ simple.hidden=false;
+ classic.hidden=true;
+ simple.classList.remove('planning');
+ document.getElementById('simpleStyle').media='all';
+ document.getElementById('classicStyle').media='not all';
+ updateHeader()
+}
+$('#full').onclick=()=>openAlmanac();
+document.getElementById('backSimple').onclick=()=>{
+ const changed=selected!==toolsView.sign();
+ selected=toolsView.sign();
+ if(mode==='opportunities')openAlmanac(true);
+ else{
+  showSimple();
+  if(changed&&mode!=='chart')draw();
+  paintSky()
+ }
+ $('#full').focus();
+ window.scrollTo(0,0)
+};
 const glyph=i=>String.fromCodePoint(9800+i)+'︎';
 const fmt=(d,options={month:'short',day:'numeric'})=>d.toLocaleDateString('en-US',options);
 const full=d=>fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -5343,7 +5436,7 @@ function daily(){
  ${lifeCards(r)}
  <details><summary>How to read the outlook</summary><p>Ease suggests room to move, tension suggests a trade-off, and focus points to a priority. The bars show independent symbolic strengths, not probabilities. The strongest sets the day’s theme.</p><p>We compare the Sun through Saturn with the middle of your sign at local noon, giving the Moon extra weight. The sky map’s stars are reference points only. Each life area explains which planets it uses.</p></details>`
 }
-const options=(value,lasting=false)=>`<select id="range" aria-label="Outlook period">${(lasting?[0,1,2,3,12]:[1,2,12]).map(m=>`<option value="${m}" ${value===m?'selected':''}>${m===0?'Lasting compatibility':m===12?'Next year':m===1?'Next month':'Next '+m+' months'}</option>`).join('')}</select>`;
+const options=(value,lasting=false)=>`<select id="${lasting?'matchRange':'range'}" aria-label="Outlook period">${(lasting?[0,1,2,3,12]:[1,2,12]).map(m=>`<option value="${m}" ${value===m?'selected':''}>${m===0?'Lasting compatibility':m===12?'Next year':m===1?'Next month':'Next '+m+' months'}</option>`).join('')}</select>`;
 function birthForm(){
  return `<section class="hero short"><small>Personal outlook</small><h1>Your birth chart</h1><p>See your strengths and make a plan for the next month, two months or year.</p></section>
  <form autocomplete="off"><h2>Birth details</h2><p>Your details stay in this tab. Clear them anytime or reload to start over.</p>
@@ -5435,8 +5528,7 @@ function signComparison(s,featured,opposite,datedTip){
   const key=[signs[Math.min(s,m.i)],signs[Math.max(s,m.i)]].join(' ');
   return `<p>${tied?`<b>${m.name}</b> · `:''}${pairNotes[key]}</p>${datedTip(m)}`
  }).join('');
- return `<section class="signComparison" aria-labelledby="compareTitle">
- <h1 id="compareTitle">Compatibility for ${signs[s]}</h1>
+ return `<section class="signComparison" aria-label="Compatibility for ${signs[s]}">
  <p>Sun-sign suggestions for reflection. They can’t predict how a relationship will turn out.</p>
  <div class="pairCards">
  <article aria-labelledby="matchLabel matchNames">
@@ -5462,7 +5554,7 @@ function signComparison(s,featured,opposite,datedTip){
  <p>In Swedish register data, <a href="https://doi.org/10.1186/s41118-020-00103-5" target="_blank" rel="noopener noreferrer">Helgertz and Scott (2020)</a> found no consistent evidence that astrologically favored couples married more often or divorced less often.</p>
  </details></section>`
 }
-function compatibility(){
+function compatibility(selected){
  const {featured,opposite,others}=pairingGroups(selected,today,period);
  const dateLabel=d=>fmt(d,{month:'short',day:'numeric',year:'numeric'});
  function connectionTip(peak,gap){
@@ -5482,12 +5574,16 @@ function compatibility(){
  <div class="grid">${others.slice(0,4).map(card).join('')}</div>
  <details><summary>Other signs</summary><div class="grid">${others.slice(4).map(card).join('')}</div></details>`
 }
-function draw(){
- const keepSky=$('.dailyMath')?.open,keepChart=$('.chartExplainer')?.open;
+function updateHeader(){
  simple.querySelectorAll('nav [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  $('.picker span').textContent=glyph(selected);
  $('#sign').value=selected;
- $('main').innerHTML=mode==='today'?daily():mode==='chart'?birthView():compatibility();
+}
+function draw(){
+ updateHeader();
+ if(mode==='opportunities')return;
+ const keepSky=$('.dailyMath')?.open,keepChart=$('.chartExplainer')?.open;
+ $('main').innerHTML=mode==='today'?daily():birthView();
  if(keepSky&&$('.dailyMath'))$('.dailyMath').open=true;
  if(keepChart&&$('.chartExplainer'))$('.chartExplainer').open=true;
  if($('#zone'))attachZoneSearch($('#zone'));
@@ -5498,11 +5594,11 @@ simple.addEventListener('change',e=>{
  if(e.target.id==='skyCity'){siteKey=e.target.value;paintSky();return}
  if(e.target.id==='sign'){
   selected=+e.target.value;
+  if(mode==='opportunities'){toolsView.open(selected,true);return}
   if(mode==='chart')mode='today';
   day=0
  }else if(e.target.id==='range'){
-  if(mode==='chart')span=+e.target.value;
-  else period=+e.target.value
+  span=+e.target.value
  }else return;
  draw();
  if(e.target.id==='range')$('#range').focus({preventScroll:true})
@@ -5521,6 +5617,8 @@ simple.addEventListener('click',e=>{
   $('#chartLife [aria-pressed=true]').focus({preventScroll:true});
   return
  }
+ if(b.dataset.mode==='opportunities'){openAlmanac(true);return}
+ if(b.dataset.mode&&!classic.hidden)showSimple();
  if(b.dataset.mode){if(mode==='today'&&b.dataset.mode==='today'){day=0;skyOffset=0}mode=b.dataset.mode;editing=false}
  else if(b.dataset.day!==undefined){day=+b.dataset.day;skyOffset=0}
  else if(b.id==='clear'){chart=null;editing=false;span=1;chartUnit='today'}

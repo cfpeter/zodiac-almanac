@@ -21,6 +21,7 @@
   '<circle cx="6" cy="16" r="4"/><circle cx="17" cy="7" r="4"/><path d="M2 4q17 0 19 17M3 21h18"/>',
   '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M6 18L18 6"/><circle cx="12" cy="12" r="3" fill="white"/>'
  ];
+ tabShapes[9]='<path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/>';
  all('nav [data-mode]').forEach(b=>{b.innerHTML=svgIcon(tabShapes[+b.dataset.mode])+'<span>'+b.textContent+'</span>'});
  const rail=$('#orbits'),peek=$('#planetPeek'),colorBox=$('#meaning');
  const cards=[10,0,1,2,3,4,5,6,7,8,9];

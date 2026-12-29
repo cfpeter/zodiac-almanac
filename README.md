@@ -31,6 +31,7 @@ The active interface lives in `src/index.html`, `src/styles/executive.css` and `
 
 - Today starts with Aries. Choose a sign and any of eight local dates to see the outlook and life areas.
 - Birth chart uses a recorded date, time and time zone. The chart sets the sign selector to the natal Sun. The selector controls Today and Compatibility independently of the saved chart. Birth details stay in memory until cleared or reloaded. No browser storage, analytics or network API is used.
+- Opportunities opens the activity-by-day planner with Business outreach selected initially. Use Full almanac → Compatibility for matches and timed outlooks, or Pair signs to compare a specific pair.
 - Plans cover rolling calendar periods. The year view covers the next twelve months. Compatibility compares Sun signs and optionally includes Mercury and Venus over the selected period.
 
 `src/model/outlook.js` uses Astronomy Engine positions at local noon. Its symbolic scores emphasize conjunctions for focus, sextiles and trines for ease, and squares and oppositions for tension. The daily sign reference is the middle of the sign. Birth plans use natal planet positions. These are reflection prompts with no predictive or medical validity.

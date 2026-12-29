@@ -30,7 +30,7 @@ function sectionBrief(a){
  const name=signs[a];
  const bySign=name+' · Sky positions interpreted by Sun sign';
  $('#sectionBrief').hidden=true;
- $('#skyShelf').hidden=mode===8||mode===1||!isValid;
+ $('#skyShelf').hidden=mode===8||mode===1||mode===9||!isValid;
  $('#planExtras').hidden=mode!==5||!isValid||$('#ideas').hidden;
  if(mode===8)return birthBrief();
  if(mode===1){
@@ -56,7 +56,8 @@ function sectionBrief(a){
   brief('Whole signs · Symbolic comparison','Most '+tags[k].toLowerCase()+' · '+leaders.join(', '),
    ''+Math.max(...totals)+' of 10 placements fall in this category for '+(leaders.length>1?'each sign listed':'this sign')+'. Choose a sign to see its daily reading.')
  }else if(mode===5){
-  if($('#plResults').hidden)brief('Opportunity planner · Dates unavailable','Check your date range',$('#plAlert').textContent)
+  if(!$('#plResults').hidden)plannerBrief();
+  else brief('Opportunity planner · Dates unavailable','Check your date range',$('#plAlert').textContent)
  }else if(mode===6)jungBrief();
  else if(mode===7&&eventKey===parts(instant).date&&currentEvents.length)eventBrief(currentEvents[eventIndex],a)
 }

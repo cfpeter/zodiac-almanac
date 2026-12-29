@@ -8,7 +8,7 @@ import { Script } from 'node:vm';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const index = join(root, 'docs', 'index.html');
 export const read = path => readFileSync(join(root, 'src', path), 'utf8').replaceAll('\r\n', '\n');
-const styles = ['base', 'app', 'connections', 'window', 'space', 'planner', 'brief'];
+const styles = ['base', 'app', 'connections', 'window', 'space', 'planner', 'compatibility', 'brief'];
 
 const models = ['catalog', 'video-notes', 'astronomy', 'geometry', 'birth', 'connections', 'windows', 'planner', 'life', 'outlook', 'horizon'];
 const app = [
@@ -33,7 +33,7 @@ export function render() {
   const engine = engineSource();
   const js = ['(() => {', 'const A = window.Astronomy;', modelSource(), read('app/places.js'), read('app/zone-search.js'), read('app/sky-panel.js'), read('app/placement-cards.js'),
     'function initClassic(){', bundle('app', app),
-    'return {open(s){if(+sign.value!==s){dashSign.value=s;dashSign.onchange()} tick();render()},sign:()=>+sign.value}}',
+    'return {open(s,planner){if(planner)mode=5;else if(mode===5)mode=3;if(+sign.value!==s){sign.value=s;expanded=-1;filter=-1} tick();render()},sign:()=>+sign.value}}',
     read('app/life.js'), read('app/executive.js'), '})();'].join('\n');
   for (const code of [engine, js]) {
     if (/<\/script/i.test(code)) throw new Error('Unexpected script closing tag in source');

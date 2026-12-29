@@ -1,0 +1,32 @@
+#zod-guide.matching #za-clock :is(.datebox,#za-live,.status,.warn,#za-note){display:none}
+#compatibility article,#compatibility details{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+#compatibility details{margin-top:15px}
+#compatibility summary{cursor:pointer;font-weight:600}
+#compatibility p+p,#compatibility summary+p{margin-top:12px}
+#compatibility .section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+#zod-guide #matchRange{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}
+#compatibility .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-top:16px}
+#compatibility h3{font:1.45rem var(--serif);margin:8px 0}
+#compatibility small{color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+#compatibility .pairCards details{border:0;border-top:1px solid var(--line);border-radius:0;margin-top:auto;padding:14px 0 0}
+#compatibility .pairSources{padding:12px 0 0;border:0;background:none}
+.pairCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
+.pairCards article{display:flex;flex-direction:column;align-self:stretch;padding:24px}
+.pairHead{display:flex;gap:16px;align-items:center;margin-bottom:15px}
+.pairHead span{display:grid;place-items:center;width:58px;height:58px;flex:none;background:#fbf1dd;color:#986a26;border-radius:50%;font:32px Georgia,serif}
+.pairHead small{color:#88601e;font-size:11px}
+.pairHead h2{margin:4px 0 0;font-size:30px}
+.pairCards article+article .pairHead span{background:#e8eff9;color:#41608b}
+.pairCards article+article small{color:#41608b}
+.pairCards article>p{margin-bottom:18px}
+.pairCards details{margin-top:auto;border:0;border-top:1px solid #e4e2db;padding:14px 0 0;box-shadow:none;border-radius:0;font-size:14px}
+@media(max-width:700px){
+.pairCards{grid-template-columns:1fr;gap:12px;margin-top:14px}
+.pairCards article{padding:17px}
+.pairHead{margin-bottom:10px;gap:12px}
+.pairHead h2{font-size:26px}
+.pairHead span{width:48px;height:48px;font-size:27px}
+}
+.pairSources{padding:12px 0 0;background:none;border:0;box-shadow:none;margin-top:4px;font-size:14px;color:#505c6d}
+.pairSources a{color:#355983;text-underline-offset:2px}
+.pairCards .datedTip{font-size:14px;color:#355983}

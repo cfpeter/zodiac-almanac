@@ -21,3 +21,43 @@
 }
 @media print{#sectionBrief{background:white;color:black}#sectionBrief small,#sectionBrief p{color:inherit}}
 #zod-guide .videoNote small{color:var(--gold);font-size:.82rem;letter-spacing:0;text-transform:none}
+
+/* Keep the same dashboard header above the activity planner. */
+#simple.planning main,#simple.planning footer{display:none}
+#simple.planning header{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fffefa}
+#simple.planning header *{box-sizing:border-box}
+#simple.planning header .wrap,#simple.planning nav,#simple.planning .brand{display:flex;align-items:center}
+#simple.planning header .wrap{width:min(1160px,91%);justify-content:space-between}
+#simple.planning .brand{font:26px Georgia,serif;letter-spacing:-.035em;gap:10px}
+#simple.planning svg,#simple.planning .picker span{color:#a87932}
+#simple.planning nav{gap:26px;height:auto;padding:0}
+#simple.planning button{color:#646c7a;background:none;cursor:pointer;font:inherit;font-weight:500;border:0;border-bottom:3px solid transparent;height:80px;padding:4px 6px 0}
+#simple.planning button[aria-pressed=true]{color:#182740;border-color:#b88a46;font-weight:600}
+#simple.planning #full{color:#82602c}
+#simple.planning .picker{position:relative;margin:0}
+#simple.planning .picker span{position:absolute;left:13px;top:8px;font:22px Georgia;pointer-events:none}
+#simple.planning select{appearance:auto;min-width:160px;font:inherit;background:white;color:inherit;border:1px solid #dcdad2;border-radius:10px;padding:10px 8px 10px 42px}
+@media(max-width:1020px){
+ #simple.planning nav{gap:6px}
+ #simple.planning .brand{font-size:20px}
+ #simple.planning button{font-size:14px;padding-inline:4px}
+}
+@media(max-width:850px){
+ #simple.planning header .wrap{flex-wrap:wrap;padding-top:12px;width:94%}
+ #simple.planning nav{order:3;width:100%;justify-content:space-between}
+ #simple.planning button{height:52px}
+ #simple.planning select{min-width:0;padding:9px 4px 9px 34px;font-size:14px}
+ #simple.planning .picker span{left:8px;font-size:18px}
+ #simple.planning .brand{gap:5px}
+ #simple.planning .brand svg{width:30px}
+}
+@media(max-width:480px){
+ #simple.planning header .wrap{width:92%}
+ #simple.planning button{font-size:12px;padding-inline:0}
+ #simple.planning .brand{font-size:18px}
+}
+@media print{#simple.planning{display:none}}
+@media(min-width:380px) and (max-width:700px){
+ #simple.planning + #classic .controls .datebox{grid-column:1;grid-row:1;gap:4px;padding-inline:6px}
+ #simple.planning + #classic .controls #za-live{padding-inline:10px}
+}

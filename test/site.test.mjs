@@ -44,3 +44,14 @@ test('section takeaways precede each reading and optional sky tools', () => {
     assert.equal(html.split('id="' + id + '"').length, 2, id);
   }
 });
+
+test('the business planner is on the simple dashboard and Compatibility is in Full Almanac',()=>{
+ const [simple,full]=render().split('<div id="classic" hidden>');
+ const buttons=part=>[...part.match(/<nav[^>]*>(.*?)<\/nav>/s)[1].matchAll(/<button [^>]*>([^<]+)<\/button>/g)].map(m=>m[1]);
+ assert.deepEqual(buttons(simple),['Today','Birth chart','Opportunities','Full almanac ↗']);
+ assert.ok(buttons(full).includes('Compatibility'));
+ assert.ok(buttons(full).includes('Pair signs'));
+ assert.ok(!buttons(full).includes('Opportunities'));
+ assert.equal(full.split('id="planner"').length,2);
+ assert.equal(full.split('id="compatibility"').length,2);
+});

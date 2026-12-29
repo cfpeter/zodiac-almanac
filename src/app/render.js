@@ -1,4 +1,21 @@
+ const matches=$('#compatibility');
+ function showMatches(){
+  const key=[sign.value,+today,period].join('/');
+  if(matches.dataset.key===key)return;
+  matches.innerHTML=compatibility(+sign.value);
+  matches.dataset.key=key
+ }
+ matches.onchange=e=>{
+  if(e.target.id!=='matchRange')return;
+  period=+e.target.value;
+  showMatches();
+  $('#matchRange').focus({preventScroll:true})
+ };
  function render(){
+  if(!classic.hidden)syncPlannerHeader(mode===5,+sign.value);
+  root.classList.toggle('matching',mode===9);
+  matches.hidden=mode!==9;
+  if(mode===9)showMatches();
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
   $('#za-clock').hidden=mode===1;cal.hidden=mode===1||!isValid;
   $('#za-sky').hidden=mode!==2||!isValid;$('#za-read').hidden=mode===2||(!isValid&&mode===0);

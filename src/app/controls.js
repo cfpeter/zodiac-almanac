@@ -7,7 +7,7 @@
  const chosen=()=>body.value==='auto'?ruling[+sign.value]:+body.value;
  skySign.onchange=()=>{sign.value=skySign.value;render()};
  const phaseLabels=['New Moon','Waxing crescent','First quarter','Waxing gibbous','Full Moon','Waning gibbous','Last quarter','Waning crescent'];
- let mode=5,live=true,instant=Date.now(),sky=[],cacheMonth='',eventName='',isValid=true;
+ let mode=3,live=true,instant=Date.now(),sky=[],cacheMonth='',eventName='',isValid=true;
  const skyRows=bodies.map((name,i)=>{
   const b=document.createElement('button');b.type='button';b.className='pos';
   b.onclick=()=>{body.value=i;mode=0;eventName='';render();body.focus({preventScroll:true});window.scrollTo(0,0)};

@@ -96,7 +96,7 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 .hero.withSky{background:linear-gradient(110deg,#08162a,#142e4a);display:grid;grid-template-columns:45% 53%;gap:2%;align-items:center;padding:22px 3.5%}
 .withSky::before,.withSky::after{display:none}
 .withSky p,.withSky .meters{max-width:100%;width:100%}
-.skyPanel{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:15px;align-items:center}
+.skyPanel{display:grid;grid-template-columns:minmax(0,360px) minmax(200px,280px);justify-content:center;gap:clamp(16px,4vw,56px);align-items:center}
 .skymap{width:100%;display:block;font:11px -apple-system,sans-serif;text-anchor:middle;dominant-baseline:central}
 .skyControls{font-size:13px;color:#e7edf5}
 .skyControls select{display:block;appearance:auto;width:100%;color:white;background:#1a3652;border:1px solid #54708b;padding:8px;margin:9px 0;font-size:14px}
@@ -110,15 +110,14 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 .skyFoot~details:nth-of-type(-n+2){margin:0;border:0;border-top:1px solid #deded9;background:none;border-radius:0;padding:11px 0;font-size:14px;box-shadow:none}
 @media(max-width:1080px){
 .hero.withSky{grid-template-columns:40% 58%;padding:24px 3%}
-.skyPanel{grid-template-columns:minmax(0,1fr) 175px;gap:6px}
 .reading h1{font-size:44px}.reading p{font-size:15px}.reading .meters{font-size:12px;gap:12px}
 }
 @media(max-width:870px){
-.hero.withSky{display:block;padding:22px}.skyPanel{margin-top:20px;border-top:1px solid #ffffff36;padding-top:14px;grid-template-columns:minmax(0,1fr) 42%;gap:15px}
+.hero.withSky{display:block;padding:22px}.skyPanel{margin-top:20px;border-top:1px solid #ffffff36;padding-top:14px;grid-template-columns:minmax(0,300px) minmax(175px,36%);gap:15px}
 .reading h1{margin:8px 0}.skymap{max-width:300px;margin:auto}.reading .meters{margin-top:15px}
 }
 @media(max-width:550px){
-.hero.withSky{padding:18px}.skyPanel{display:block}.reading h1{font-size:36px}.reading small{letter-spacing:.08em}
+.hero.withSky{padding:18px}.skyPanel{display:block}.skymap{max-width:272px;margin:0 auto 8px;font-size:12px}.reading h1{font-size:36px}.reading small{letter-spacing:.08em}
 .skyControls{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 .skyControls select,.legend,.times{margin:0;min-width:0;font-size:12px}
 .skyFoot b{display:block;margin:2px 0}.legend span{display:block}.legend span+span{margin:0}
@@ -134,27 +133,6 @@ article,details{padding:14px}.grid{gap:9px}article p{font-size:14px}
 @media(max-width:640px){
 .lifeTabs{width:100%}.lifeTabs button{flex:1;padding:9px 2px;font-size:13px}
 }
-.signComparison h1{font-size:clamp(29px,3vw,40px);margin:0 0 10px}
-.pairCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
-.pairCards article{display:flex;flex-direction:column;align-self:stretch;padding:24px}
-.pairHead{display:flex;gap:16px;align-items:center;margin-bottom:15px}
-.pairHead span{display:grid;place-items:center;width:58px;height:58px;flex:none;background:#fbf1dd;color:#986a26;border-radius:50%;font:32px Georgia,serif}
-.pairHead small{color:#88601e;font-size:11px}
-.pairHead h2{margin:4px 0 0;font-size:30px}
-.pairCards article+article .pairHead span{background:#e8eff9;color:#41608b}
-.pairCards article+article small{color:#41608b}
-.pairCards article>p{margin-bottom:18px}
-.pairCards details{margin-top:auto;border:0;border-top:1px solid #e4e2db;padding:14px 0 0;box-shadow:none;border-radius:0;font-size:14px}
-@media(max-width:700px){
-.pairCards{grid-template-columns:1fr;gap:12px;margin-top:14px}
-.pairCards article{padding:17px}
-.pairHead{margin-bottom:10px;gap:12px}
-.pairHead h2{font-size:26px}
-.pairHead span{width:48px;height:48px;font-size:27px}
-}
-.pairSources{padding:12px 0 0;background:none;border:0;box-shadow:none;margin-top:4px;font-size:14px;color:#505c6d}
-.pairSources a{color:#355983;text-underline-offset:2px}
-.pairCards .datedTip{font-size:14px;color:#355983}
 .lifeGrid{margin-top:16px;align-items:start}
 .lifeGrid article{display:flex;flex-direction:column;align-self:stretch;min-width:0}
 .lifeGrid article>p{margin-bottom:16px}

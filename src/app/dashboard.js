@@ -147,7 +147,7 @@
   const a=+sign.value;
   dashSign.value=a;
   $('#symbol').innerHTML=glyph(a);
-  $('.signbox').hidden=![3,5,6,7].includes(mode);
+  $('.signbox').hidden=![3,6,7,9].includes(mode);
   $('#ideas').hidden=mode!==5||!isValid;
   $('#jungView').hidden=mode!==6||!isValid;
   $('#eventsView').hidden=mode!==7||!isValid;
@@ -160,8 +160,8 @@
   $('#legacy').hidden=mode>2||(!isValid&&mode!==1);
   $('#dashboard').hidden=mode!==3||!isValid;
   $('#allsigns').hidden=mode!==4||!isValid;
-  $('#dateTitle').textContent=mode===8?'Offline · Personal exploration':mode===1?'Explore two Sun signs':isValid?fullDate(instant):'Choose a date';
-  $('#pageTitle').textContent=['Forecast for '+signs[a],'Pair signs','Planetary positions',(live?'Today for ':'Overview for ')+signs[a],'All signs','Opportunity planner','Jung’s perspective','Sky events for '+signs[a],'Birth chart'][mode];
+  $('#dateTitle').textContent=mode===8?'Offline · Personal exploration':mode===9?'Sun signs · '+full(today):mode===1?'Explore two Sun signs':isValid?fullDate(instant):'Choose a date';
+  $('#pageTitle').textContent=['Forecast for '+signs[a],'Pair signs','Planetary positions',(live?'Today for ':'Overview for ')+signs[a],'All signs','Opportunities','Jung’s perspective','Sky events for '+signs[a],'Birth chart','Compatibility for '+signs[a]][mode];
   $('#aboutText').textContent='Astronomy Engine · Tropical zodiac · Symbolic readings for reflection · No scientific prediction or diagnosis';
   if(!isValid)return;
   if(mode===4)compareSigns();
